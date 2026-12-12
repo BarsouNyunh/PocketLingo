@@ -1,0 +1,5 @@
+﻿{
+    "database_version":  "1.0.5",
+    "remote_base_url":  "https://pocketlingo-tef.web.app/data/",
+    "categories_file":  "https://pocketlingo-tef.web.app/data/database.json"
+}

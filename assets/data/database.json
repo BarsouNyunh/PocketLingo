@@ -1,0 +1,5257 @@
+{
+  "categories": [
+    {
+      "id": "conjugaison",
+      "title": "Conjugaison",
+      "description": "Maîtriser les verbes des 1er, 2ème et 3ème groupes ainsi que les verbes irréguliers essentiels.",
+      "icon": "history_edu",
+      "color": "0xFFEC4899",
+      "subcategories": [
+        {
+          "id": "conj_1er_groupe",
+          "title": "1er groupe (-er)",
+          "description": "Verbes réguliers se terminant en -er (présent, passé composé, futur, subjonctif).",
+          "icon": "text_fields"
+        },
+        {
+          "id": "conj_2eme_groupe",
+          "title": "2ème groupe (-ir / -issant)",
+          "description": "Verbes comme finir, choisir, réussir, accomplir.",
+          "icon": "done_all"
+        },
+        {
+          "id": "conj_3eme_groupe",
+          "title": "3ème groupe (-re, -oir, -ir)",
+          "description": "Verbes comme prendre, mettre, attendre, partir, sortir.",
+          "icon": "layers"
+        },
+        {
+          "id": "conj_irreguliers",
+          "title": "Verbes irréguliers essentiels",
+          "description": "Être, avoir, aller, faire, devoir, pouvoir, vouloir, savoir.",
+          "icon": "star"
+        }
+      ]
+    },
+    {
+      "id": "grammaire_lexique",
+      "title": "Grammaire et lexique",
+      "description": "Maîtriser les structures grammaticales, pronoms, connecteurs et le vocabulaire du TEF IRN.",
+      "icon": "spellcheck",
+      "color": "0xFF6366F1",
+      "subcategories": [
+        {
+          "id": "gl_pronoms_perso",
+          "title": "Pronoms personnels (COD, COI, y, en)",
+          "description": "Remplacer les compléments directs, indirects et de lieu.",
+          "icon": "person"
+        },
+        {
+          "id": "gl_pronoms_possessifs",
+          "title": "Pronoms possessifs & démonstratifs",
+          "description": "Le mien, le sien, celui-ci, celle-là, ceci.",
+          "icon": "category"
+        },
+        {
+          "id": "gl_pronoms_relatifs",
+          "title": "Pronoms relatifs (qui, que, dont, où, lequel)",
+          "description": "Relier deux propositions avec précision.",
+          "icon": "link"
+        },
+        {
+          "id": "gl_connecteurs",
+          "title": "Connecteurs logiques",
+          "description": "Exprimer la cause, la conséquence, l'opposition et la concession.",
+          "icon": "alt_route"
+        }
+      ]
+    },
+    {
+      "id": "comprehension_ecrite",
+      "title": "Compréhension écrite",
+      "description": "Comprendre des documents officiels, annonces, courriels et notices selon les contextes.",
+      "icon": "auto_stories",
+      "color": "0xFF10B981",
+      "subcategories": [
+        {
+          "id": "ce_admin",
+          "title": "Administratif & Citoyenneté",
+          "description": "Avis préfectoraux, démarches de titre de séjour, mairie.",
+          "icon": "account_balance"
+        },
+        {
+          "id": "ce_sante",
+          "title": "Santé & Médical",
+          "description": "Ordonnances, prises de rendez-vous, convocations médicales.",
+          "icon": "medical_services"
+        },
+        {
+          "id": "ce_enfants",
+          "title": "Éducation & Enfants",
+          "description": "Mots de l'école, bulletins, périscolaire, activités.",
+          "icon": "child_care"
+        },
+        {
+          "id": "ce_quotidien",
+          "title": "Vie quotidienne & Commerces",
+          "description": "Annonces immobilières, offres d'emploi, transports, achats.",
+          "icon": "shopping_bag"
+        }
+      ]
+    },
+    {
+      "id": "expression_ecrite",
+      "title": "Expression écrite",
+      "description": "Construire des phrases correctes, réorganiser des mots et rédiger des messages clairs.",
+      "icon": "edit_note",
+      "color": "0xFFF59E0B",
+      "subcategories": [
+        {
+          "id": "ee_admin",
+          "title": "Courriers & Réclamations administratives",
+          "description": "Rédaction formelle, demandes officielles et réclamations.",
+          "icon": "gavel"
+        },
+        {
+          "id": "ee_travail",
+          "title": "Messages professionnels & Emploi",
+          "description": "Emails de candidature, excuses de retard, demandes de congé.",
+          "icon": "work"
+        },
+        {
+          "id": "ee_sante_enfants",
+          "title": "Justificatifs Santé & École",
+          "description": "Mots d'excuse d'absence pour maladie ou rdv médical.",
+          "icon": "description"
+        },
+        {
+          "id": "ee_vie_pratique",
+          "title": "Messages de la vie quotidienne",
+          "description": "Inviter des voisins, prévenir un bailleur, écrire à un commerçant.",
+          "icon": "chat"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "conj_1_1",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour valider votre dossier de nationalité, nous vous ___ d'envoyer les pièces justificatives par lettre recommandée.",
+      "prompt": "Complétez avec la forme exacte du verbe demander au présent :",
+      "options": [
+        "demandons",
+        "demandez",
+        "demandent",
+        "demanderons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Avec le sujet 'nous', la terminaison du présent des verbes du 1er groupe est '-ons'."
+    },
+    {
+      "id": "conj_1_2",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quelle est la forme du passé composé pour le verbe 'travailler' avec 'elle' ?",
+      "options": [
+        "elle a travaillé",
+        "elle a travailler",
+        "elle travail",
+        "elle travaillait"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le passé composé des verbes en -er se forme avec l'auxiliaire avoir + participe passé en -é ('a travaillé')."
+    },
+    {
+      "id": "conj_1_3",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Ordonnez la phrase au futur simple :",
+      "words": [
+        "Demain,",
+        "nous",
+        "commencerons",
+        "les",
+        "démarches",
+        "administratives."
+      ],
+      "correctSentence": "Demain, nous commencerons les démarches administratives.",
+      "explanation": "Au futur simple, la terminaison avec 'nous' est '-erons'."
+    },
+    {
+      "id": "conj_1_4",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Il faut que vous ___ ce formulaire avant votre rendez-vous à la préfecture.",
+      "options": [
+        "complétiez",
+        "complétez",
+        "compléterez",
+        "avez complété"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La tournure 'il faut que vous' exige le subjonctif présent : vous complétiez."
+    },
+    {
+      "id": "conj_1_5",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pendant notre séjour en France, nous ___ beaucoup de monuments historiques.",
+      "prompt": "Choisissez le verbe visiter au passé composé :",
+      "options": [
+        "avons visité",
+        "avons visiter",
+        "visitions",
+        "visiterons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'action ponctuelle terminée dans le passé s'exprime au passé composé : avons visité."
+    },
+    {
+      "id": "conj_2_1",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez : « Si vous suivez ces conseils, vous ___ votre examen avec succès. »",
+      "options": [
+        "réussirez",
+        "réussissez",
+        "réussiriez",
+        "réussissiez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse au présent (Si + présent) suivie du futur simple (réussirez)."
+    },
+    {
+      "id": "conj_2_2",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Les élèves ___ leur démarche d'inscription avant la date limite du 15 mai.",
+      "prompt": "Verbe finir au présent avec 'ils/elles' :",
+      "options": [
+        "finissent",
+        "finissent",
+        "finiront",
+        "finissaient"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Les verbes du 2ème groupe font leur pluriel au présent en -issent (ils finissent)."
+    },
+    {
+      "id": "conj_2_3",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Construisez la phrase au subjonctif :",
+      "words": [
+        "Je",
+        "doute",
+        "qu'ils",
+        "réussissent",
+        "sans",
+        "entraînement."
+      ],
+      "correctSentence": "Je doute qu'ils réussissent sans entraînement.",
+      "explanation": "Le verbe douter demande le subjonctif 'qu'ils réussissent'."
+    },
+    {
+      "id": "conj_2_4",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quel est le participe passé du verbe 'choisir' ?",
+      "options": [
+        "choisi",
+        "choisat",
+        "choisissant",
+        "choisite"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe passé des verbes du 2ème groupe se termine par -i (choisi)."
+    },
+    {
+      "id": "conj_2_5",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si nous avions écouté les consignes, nous n'___ pas nos efforts.",
+      "prompt": "Forme exacte de ralentir au conditionnel passé :",
+      "options": [
+        "aurions ralenti",
+        "avons ralenti",
+        "aurons ralenti",
+        "ralentirions"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse passé irréelle : Si + plus-que-parfait ..., conditionnel passé (aurions ralenti)."
+    },
+    {
+      "id": "conj_3_1",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Choisissez le verbe 'prendre' au présent avec 'nous' :",
+      "options": [
+        "prenons",
+        "prendons",
+        "prenions",
+        "prendrons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Au présent, 'prendre' avec 'nous' devient 'nous prenons'."
+    },
+    {
+      "id": "conj_3_2",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Hier soir, ils ___ le dernier train de 22h pour rentrer chez eux.",
+      "prompt": "Verbe prendre au passé composé :",
+      "options": [
+        "ont pris",
+        "ont prenez",
+        "ont prendre",
+        "prenaient"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe passé du verbe prendre est 'pris' (ils ont pris)."
+    },
+    {
+      "id": "conj_3_3",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Organisez la phrase au futur :",
+      "words": [
+        "Vous",
+        "mettrez",
+        "votre",
+        "signature",
+        "en",
+        "bas."
+      ],
+      "correctSentence": "Vous mettrez votre signature en bas.",
+      "explanation": "Mettre au futur simple avec 'vous' s'écrit 'vous mettrez'."
+    },
+    {
+      "id": "conj_3_4",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Complétez : « Il est obligatoire que vous ___ vos papiers d'identité. »",
+      "options": [
+        "mettiez",
+        "mettez",
+        "mettrez",
+        "avez mis"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La structure d'obligation demande le subjonctif présent : mettiez."
+    },
+    {
+      "id": "conj_3_5",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pendant l'entretien, elle ___ poliment à toutes les questions posées.",
+      "prompt": "Verbe répondre au passé composé :",
+      "options": [
+        "a répondu",
+        "a répondais",
+        "a répondre",
+        "répondra"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe passé de répondre est 'répondu'."
+    },
+    {
+      "id": "conj_irr_1",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Forme exacte du verbe 'être' au subjonctif présent avec 'il/elle' :",
+      "options": [
+        "soit",
+        "est",
+        "sera",
+        "était"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif du verbe être : que je sois, tu sois, qu'il soit."
+    },
+    {
+      "id": "conj_irr_2",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour ce poste, il faut que vous ___ parler français couramment.",
+      "prompt": "Verbe pouvoir au subjonctif présent avec 'vous' :",
+      "options": [
+        "puissiez",
+        "pouvez",
+        "pourrez",
+        "pouviez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif de pouvoir avec vous est 'puissiez'."
+    },
+    {
+      "id": "conj_irr_3",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Remettez les mots dans l'ordre :",
+      "words": [
+        "Nous",
+        "allons",
+        "à",
+        "la",
+        "mairie",
+        "demain."
+      ],
+      "correctSentence": "Nous allons à la mairie demain.",
+      "explanation": "Aller au présent avec nous : nous allons."
+    },
+    {
+      "id": "conj_irr_4",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Quelle est la forme de 'savoir' au conditionnel présent avec 'je' ?",
+      "options": [
+        "saurais",
+        "saurais",
+        "savais",
+        "sache"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le conditionnel de savoir se forme sur le radical saur- : je saurais."
+    },
+    {
+      "id": "conj_irr_5",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Hier, les fonctionnaires ___ un travail formidable pour nous aider.",
+      "prompt": "Verbe faire au passé composé avec 'ils' :",
+      "options": [
+        "ont fait",
+        "ont fais",
+        "ont faire",
+        "faisaient"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Passé composé de faire : ils ont fait."
+    },
+    {
+      "id": "gl_perso_1",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Remplacez le mot souligné par le pronom COD correct :\n« J'ai envoyé <u>le document complet</u> ce matin à la préfecture. »",
+      "options": [
+        "Je l'ai envoyé",
+        "Je lui ai envoyé",
+        "Je y ai envoyé",
+        "Je en ai envoyé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Le document' est un nom masculin singulier COD, remplacé par 'le' (qui s'élide en l' devant 'ai')."
+    },
+    {
+      "id": "gl_perso_2",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Vous avez téléphoné à votre conseiller ? - Oui, je ___ ai parlé au téléphone pendant dix minutes.",
+      "prompt": "Choisissez le pronom COI approprié :",
+      "options": [
+        "lui",
+        "le",
+        "l'",
+        "y"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Téléphoner 'à quelqu'un' exige un pronom COI singulier ('lui')."
+    },
+    {
+      "id": "gl_perso_3",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Placez les pronoms dans le bon ordre :",
+      "words": [
+        "Je",
+        "le",
+        "lui",
+        "ai",
+        "donné",
+        "hier."
+      ],
+      "correctSentence": "Je le lui ai donné hier.",
+      "explanation": "L'ordre des pronoms compléments place le COD 'le' avant le COI 'lui'."
+    },
+    {
+      "id": "gl_perso_4",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la réponse :\n« Vous allez à la mairie ce matin ? - Oui, j'___ vais tout de suite. »",
+      "options": [
+        "y",
+        "en",
+        "le",
+        "lui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le pronom 'y' remplace un complément de lieu introduit par 'à'."
+    },
+    {
+      "id": "gl_perso_5",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Des justificatifs de domicile ? N'oubliez pas d'___ prendre deux exemplaires.",
+      "prompt": "Pronom adverbial exprimant la quantité :",
+      "options": [
+        "en",
+        "y",
+        "les",
+        "des"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le pronom 'en' remplace un nom précédé d'un article partitif ou indéfini pour exprimer la quantité."
+    },
+    {
+      "id": "gl_poss_1",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "« Mon attestation est prête. Et la vôtre ? »\nQue remplace le pronom 'la vôtre' ?",
+      "options": [
+        "Votre attestation",
+        "Votre passeport",
+        "Votre contrat",
+        "Votre dossier"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'La vôtre' est le pronom possessif féminin singulier correspondant à 'votre attestation'."
+    },
+    {
+      "id": "gl_poss_2",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Parmi tous ces formulaires, ___ est le document officiel à remplir.",
+      "prompt": "Pronom démonstratif sujet :",
+      "options": [
+        "celui-ci",
+        "celui",
+        "ce",
+        "lesquels"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celui-ci' désignation précise d'un élément masculin singulier."
+    },
+    {
+      "id": "gl_poss_3",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Ordonnez la phrase comparative :",
+      "words": [
+        "Mon",
+        "dossier",
+        "est",
+        "plus",
+        "complet",
+        "que",
+        "le",
+        "sien."
+      ],
+      "correctSentence": "Mon dossier est plus complet que le sien.",
+      "explanation": "'Le sien' remplace 'son dossier'."
+    },
+    {
+      "id": "gl_poss_4",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Choisissez l'adjectif démonstratif correct :\n« ___ année, les démarches administratives se font principalement en ligne. »",
+      "options": [
+        "Cette",
+        "Cet",
+        "Ce",
+        "Ces"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Année' est un nom féminin singulier, on utilise donc 'Cette'."
+    },
+    {
+      "id": "gl_poss_5",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Ces cartes de séjour sont renouvelées, mais ___ doivent être mises à jour.",
+      "prompt": "Pronom démonstratif féminin pluriel :",
+      "options": [
+        "celles-ci",
+        "celui-ci",
+        "ceux-ci",
+        "celle-ci"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celles-ci' s'accorde au féminin pluriel avec 'ces cartes'."
+    },
+    {
+      "id": "gl_rel_1",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "« C'est le fonctionnaire ___ gère les demandes de renouvellement. »",
+      "options": [
+        "qui",
+        "que",
+        "dont",
+        "où"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Qui' est pronom relatif sujet se rapportant à 'le fonctionnaire'."
+    },
+    {
+      "id": "gl_rel_2",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le document ___ vous avez besoin se trouve sur le site de la préfecture.",
+      "prompt": "Pronom relatif introduit par la préposition 'de' :",
+      "options": [
+        "dont",
+        "que",
+        "qui",
+        "auquel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Avoir besoin 'de' quelque chose -> pronom relatif 'dont'."
+    },
+    {
+      "id": "gl_rel_3",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Incorporez le pronom composé :",
+      "words": [
+        "Voici",
+        "le",
+        "bureau",
+        "dans",
+        "lequel",
+        "je",
+        "travaille."
+      ],
+      "correctSentence": "Voici le bureau dans lequel je travaille.",
+      "explanation": "'Dans lequel' s'accorde avec le nom masculin 'bureau'."
+    },
+    {
+      "id": "gl_rel_4",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "« La ville ___ je réside exige une prise de rendez-vous préalable. »",
+      "options": [
+        "où",
+        "dont",
+        "que",
+        "qui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Où' indique le complément de lieu."
+    },
+    {
+      "id": "gl_rel_5",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Ce sont des démarches complexes à propos ___ j'ai sollicité de l'aide.",
+      "prompt": "Pronom composé pluriel :",
+      "options": [
+        "desquelles",
+        "duquel",
+        "auxquelles",
+        "lesquelles"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'À propos de' + féminin pluriel 'démarches' -> desquelles."
+    },
+    {
+      "id": "gl_conn_1",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "« ___ sa convocation officielle, il n'a pas pu entrer dans la préfecture. »",
+      "options": [
+        "Faute de",
+        "Bien que",
+        "Grâce à",
+        "Afin de"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Faute de' exprime le manque ou l'absence de cause négative."
+    },
+    {
+      "id": "gl_conn_2",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "J'ai préparé tous mes justificatifs ___ mon dossier soit validé du premier coup.",
+      "prompt": "Connecteur de but exigeant le subjonctif :",
+      "options": [
+        "afin que",
+        "parce que",
+        "alors que",
+        "donc"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Afin que' exprime la finalité/but et exige le subjonctif."
+    },
+    {
+      "id": "gl_conn_3",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formez la phrase de concession :",
+      "words": [
+        "Bien",
+        "qu'il",
+        "pleuve,",
+        "nous",
+        "allons",
+        "au",
+        "rendez-vous."
+      ],
+      "correctSentence": "Bien qu'il pleuve, nous allons au rendez-vous.",
+      "explanation": "'Bien que' suivi du subjonctif 'pleuve'."
+    },
+    {
+      "id": "gl_conn_4",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "« Mon dossier est complet, ___ je vais le déposer dès demain. »",
+      "options": [
+        "par conséquent",
+        "car",
+        "bien que",
+        "malgré"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Par conséquent' introduit une conséquence logique."
+    },
+    {
+      "id": "gl_conn_5",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Il a réussi son test de langue ___ difficultés initiales en compréhension.",
+      "prompt": "Preposition de concession devant un nom :",
+      "options": [
+        "malgré les",
+        "bien que",
+        "pourtant",
+        "car"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Malgré' est suivi d'un nom ou d'un groupe nominal."
+    },
+    {
+      "id": "ee_adm_1",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la formule de politesse formelle :",
+      "words": [
+        "Je",
+        "vous",
+        "prie",
+        "d'agréer,",
+        "Monsieur,",
+        "mes",
+        "salutations."
+      ],
+      "correctSentence": "Je vous prie d'agréer, Monsieur, mes salutations.",
+      "explanation": "Formule de politesse essentielle pour un courrier administratif."
+    },
+    {
+      "id": "ee_adm_2",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Dans une lettre de contestation de facture, quelle phrase est la plus adaptée ?",
+      "options": [
+        "Je sollicite un examen bienveillant de ma situation au vu de l'erreur constatée.",
+        "Votre facture est fausse, remboursez-moi vite !",
+        "Je ne vais pas payer cet argent c'est trop cher.",
+        "Merci d'annuler ça rapidement stp."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Tournure formelle et courtoise de niveau B2."
+    },
+    {
+      "id": "ee_adm_3",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Madame, Monsieur, Par la présente, je vous sollicite afin d'obtenir un ___ de mon rendez-vous.",
+      "prompt": "Terme de changement de date :",
+      "options": [
+        "report",
+        "retard",
+        "refus",
+        "regret"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Déplacer une date s'appelle demander un report."
+    },
+    {
+      "id": "ee_adm_4",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez le rappel du numéro de dossier :",
+      "words": [
+        "Mon",
+        "numéro",
+        "de",
+        "dossier",
+        "est",
+        "le",
+        "98765."
+      ],
+      "correctSentence": "Mon numéro de dossier est le 98765.",
+      "explanation": "Indication claire des références lors d'une correspondance officielle."
+    },
+    {
+      "id": "ee_adm_5",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quelle formule conclut correctement un email formel ?",
+      "options": [
+        "Cordialement,",
+        "Bisous,",
+        "À plus tard !",
+        "Ciao !"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Cordialement,' est la formule universelle pour les emails formels."
+    },
+    {
+      "id": "ee_tra_1",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Vous êtes en retard au travail à cause des transports. Quel message envoyez-vous à votre responsable ?",
+      "options": [
+        "Bonjour, en raison d'une panne de train, j'aurai environ 20 minutes de retard ce matin.",
+        "Salut, le train avance pas du tout !",
+        "Je ne viens pas ce matin il y a trop de transports.",
+        "Désolé pas ma faute le train est bloqué."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Message professionnel, poli et explicatif."
+    },
+    {
+      "id": "ee_tra_2",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Veuillez trouver ci-joint mon ___ de candidature pour le poste de magasinier.",
+      "prompt": "Nom du document de travail :",
+      "options": [
+        "dossier",
+        "diplôme",
+        "contrat",
+        "bulletin"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Expression consacrée : 'mon dossier de candidature'."
+    },
+    {
+      "id": "ee_tra_3",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez la demande de congé :",
+      "words": [
+        "Je",
+        "souhaiterais",
+        "poser",
+        "trois",
+        "jours",
+        "de",
+        "congé."
+      ],
+      "correctSentence": "Je souhaiterais poser trois jours de congé.",
+      "explanation": "L'utilisation du conditionnel ('souhaiterais') apporte la politesse nécessaire."
+    },
+    {
+      "id": "ee_tra_4",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Comment débuter un email de motivation pour un emploi ?",
+      "options": [
+        "Madame, Monsieur le Responsable du recrutement,",
+        "Salut mon ami,",
+        "Hey c'est pour l'emploi,",
+        "Bonjour les collègues,"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Salutation professionnelle adaptée."
+    },
+    {
+      "id": "ee_tra_5",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Je reste à votre entière ___ pour toute information complémentaire.",
+      "prompt": "Mot de politesse professionnelle :",
+      "options": [
+        "disposition",
+        "attention",
+        "solution",
+        "décision"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Formule classique : 'rester à disposition'."
+    },
+    {
+      "id": "ee_san_enf_1",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Rédigez le mot d'absence pour l'école :",
+      "words": [
+        "Mon",
+        "fils",
+        "sera",
+        "absent",
+        "pour",
+        "raison",
+        "médicale."
+      ],
+      "correctSentence": "Mon fils sera absent pour raison médicale.",
+      "explanation": "Mot d'absence scolaire clair et formel."
+    },
+    {
+      "id": "ee_san_enf_2",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Votre fille a un rendez-vous chez le dentiste à 15h. Que notez-vous dans le carnet de correspondance ?",
+      "options": [
+        "Merci d'autoriser ma fille Léa à quitter l'école à 14h30 pour un rendez-vous médical.",
+        "Léa part à 14h30 rendez-vous dentiste.",
+        "Ma fille ne vient pas cet après-midi c'est comme ça.",
+        "Dentiste à 15h pour Léa merci."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Demande d'autorisation polie et précise."
+    },
+    {
+      "id": "ee_san_enf_3",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Veuillez excuser l'absence de mon enfant le lundi 4 octobre. Un certificat médical est ___ en pièce jointe.",
+      "prompt": "Adjectif d'accompagnement du document :",
+      "options": [
+        "joint",
+        "perdu",
+        "payé",
+        "demandé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "On dit 'joint' pour un document transmis avec le mot."
+    },
+    {
+      "id": "ee_san_enf_4",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la phrase de justification :",
+      "words": [
+        "Il",
+        "reprendra",
+        "les",
+        "cours",
+        "dès",
+        "demain",
+        "matin."
+      ],
+      "correctSentence": "Il reprendra les cours dès demain matin.",
+      "explanation": "Informa le professeur de la date exacte de retour en classe."
+    },
+    {
+      "id": "ee_san_enf_5",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Quelle formule est appropriée pour demander au maître si votre enfant a des devoirs à faire ?",
+      "options": [
+        "Pourriez-vous me transmettre les devoirs à faire durant son absence ?",
+        "Donnez-moi les devoirs de mon fils svp.",
+        "Quels devoirs il a loupé ?",
+        "Merci d'envoyer le travail rapidement."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Demande courtoise au conditionnel."
+    },
+    {
+      "id": "ee_vie_1",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Vous organisez une fête de voisins dans votre appartement. Quel mot laissez-vous dans le hall de l'immeuble ?",
+      "options": [
+        "Chers voisins, je fête mon anniversaire ce samedi à partir de 19h. Veuillez m'excuser pour la gêne occasionnée.",
+        "Fête ce samedi soir chez moi désolé pour le bruit.",
+        "Si vous n'êtes pas contents du bruit samedi appelez la police.",
+        "Je fais du bruit samedi soir merci de pas râler."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Message de courtoisie de bon voisinage."
+    },
+    {
+      "id": "ee_vie_2",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Bonjour, je vous informe d'une fuite d'eau dans ma salle de bain. Merci de contacter un ___.",
+      "prompt": "Métier du bâtiment :",
+      "options": [
+        "plombier",
+        "boulanger",
+        "chauffeur",
+        "vendeur"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le professionnel qualifié pour une fuite d'eau est le plombier."
+    },
+    {
+      "id": "ee_vie_3",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Remettez le mot de remerciement dans l'ordre :",
+      "words": [
+        "Je",
+        "vous",
+        "remercie",
+        "pour",
+        "votre",
+        "aide",
+        "précieuse."
+      ],
+      "correctSentence": "Je vous remercie pour votre aide précieuse.",
+      "explanation": "Expression usuelle de gratitude."
+    },
+    {
+      "id": "ee_vie_4",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Vous vendez votre meuble sur une petite annonce. Que précisez-vous ?",
+      "options": [
+        "À vendre table en bois en très bon état. À retirer sur place à Lyon.",
+        "Je vends ma table elle est là chez moi.",
+        "Table à vendre venez la chercher quand vous voulez.",
+        "Prix de la table 50 euros."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Annonce de vente complète et informative."
+    },
+    {
+      "id": "ee_vie_5",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "En cas d'urgence durant mon absence, vous pouvez contacter mon voisin du ___ étage.",
+      "prompt": "Adjectif numéral ordinal :",
+      "options": [
+        "deuxième",
+        "deux",
+        "secondes",
+        "douze"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'étage d'un immeuble s'exprime avec un adjectif numéral ordinal ('deuxième')."
+    },
+    {
+      "id": "ce_adm_1",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Avis aux usagers : La sous-préfecture sera exceptionnellement fermée au public le vendredi 14 octobre pour des raisons techniques. Les usagers ayant un rendez-vous ce jour-là recevront une nouvelle convocation par courrier électronique.",
+      "prompt": "Que doivent faire les personnes qui avaient un rendez-vous le 14 octobre ?",
+      "options": [
+        "Attendre un nouveau courriel d'information",
+        "Se déplacer quand même à la sous-préfecture",
+        "Prendre immédiatement un rendez-vous en mairie",
+        "Téléphoner d'urgence au commissariat"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'avis indique que les personnes concernées recevront une nouvelle convocation par courrier électronique."
+    },
+    {
+      "id": "ce_adm_2",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour toute demande de renouvellement de titre de séjour, vous devez présenter la preuve d'une adresse fixe en France, comme une facture d'électricité ou un ___ de bail.",
+      "prompt": "Complétez la phrase :",
+      "options": [
+        "contrat",
+        "bulletin",
+        "chèque",
+        "récépissé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Un 'contrat de bail' (ou bail d'habitation) est un justificatif de domicile officiel."
+    },
+    {
+      "id": "ce_adm_3",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Préfecture du Val-de-Marne : À compter du 1er novembre, l'accueil du public pour la remise des titres de séjour s'effectue exclusivement au guichet n°4, de 8h30 à 11h30.",
+      "prompt": "À quelle heure faut-il venir pour retirer son titre de séjour ?",
+      "options": [
+        "Uniquement le matin entre 8h30 et 11h30",
+        "L'après-midi à partir de 14h",
+        "Toute la journée sans interruption",
+        "Uniquement le week-end sur rendez-vous"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise la plage horaire d'ouverture : de 8h30 à 11h30."
+    },
+    {
+      "id": "ce_adm_4",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne administrative :",
+      "words": [
+        "Tout",
+        "dossier",
+        "incomplet",
+        "sera",
+        "retourné",
+        "à",
+        "l'expéditeur."
+      ],
+      "correctSentence": "Tout dossier incomplet sera retourné à l'expéditeur.",
+      "explanation": "Structure passive standard dans les avertissements administratifs."
+    },
+    {
+      "id": "ce_adm_5",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "CAF (Caisse d'Allocations Familiales) : N'oubliez pas de déclarer vos ressources tous les trois mois dans votre espace Mon Compte afin de maintenir le versement de vos prestations.",
+      "prompt": "À quelle fréquence devez-vous déclarer vos ressources ?",
+      "options": [
+        "Tous les trois mois",
+        "Chaque mois",
+        "Une fois par an",
+        "Tous les deux ans"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le message indique 'déclarer vos ressources tous les trois mois' (déclaration trimestrielle)."
+    },
+    {
+      "id": "ce_adm_6",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "En cas de perte de votre carte d'identité, vous devez effectuer une déclaration de perte auprès de la gendarmerie ou du ___ de police.",
+      "prompt": "Complétez avec le lieu administratif approprié :",
+      "options": [
+        "commissariat",
+        "tribunal",
+        "consulat",
+        "ministère"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La déclaration de perte ou de vol s'effectue au commissariat de police ou en gendarmerie."
+    },
+    {
+      "id": "ce_adm_7",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Service État-Civil : Les demandes d'acte de naissance se font directement en ligne sur le site internet de la mairie. Aucun document ne sera délivré par téléphone.",
+      "prompt": "Comment obtenir un acte de naissance ?",
+      "options": [
+        "En faisant une demande sur le site internet de la mairie",
+        "En appelant le secrétariat par téléphone",
+        "En envoyant un SMS au service état-civil",
+        "En vous rendant directement au tribunal"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le document est à demander en ligne sur le site officiel de la mairie."
+    },
+    {
+      "id": "ce_adm_8",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Note d'information préfectorale : « Conformément au décret en vigueur, l'absence de réponse de l'administration dans un délai de quatre mois vaut décision implicite de rejet. L'usager dispose alors d'un délai de deux mois pour former un recours gracieux. »",
+      "prompt": "Que signifie une absence de réponse après quatre mois ?",
+      "options": [
+        "La demande est refusée automatiquement",
+        "La demande est acceptée sans réserve",
+        "Le dossier est transféré dans une autre préfecture",
+        "Il faut renouveler l'intégralité du dossier"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La tournure juridique 'vaut décision implicite de rejet' signifie que le silence de l'administration équivaut à un refus."
+    },
+    {
+      "id": "ce_adm_9",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le demandeur d'asile doit se présenter personnellement au guichet unique de sa région, muni du formulaire dûment complété et des pièces justificatives ___.",
+      "prompt": "Sélectionnez le terme administratif adéquat :",
+      "options": [
+        "requises",
+        "facultatives",
+        "annulées",
+        "obsolètes"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le terme 'pièces requises' désigne l'ensemble des documents obligatoires pour instruire un dossier."
+    },
+    {
+      "id": "ce_adm_10",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la phrase relative aux démarches de naturalisation :",
+      "words": [
+        "L'assimilation",
+        "à",
+        "la",
+        "communauté",
+        "française",
+        "est",
+        "une",
+        "condition",
+        "indispensable."
+      ],
+      "correctSentence": "L'assimilation à la communauté française est une condition indispensable.",
+      "explanation": "Exigence fondamentale de la procédure de naturalisation par décret."
+    },
+    {
+      "id": "ce_adm_11",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Courrier du Ministère de l'Intérieur : « Votre récépissé de demande de titre de séjour vous autorise à travailler jusqu'à la décision définitive concernant votre dossier. Vous conservez vos droits sociaux durant cette période de transition. »",
+      "prompt": "Que permet le récépissé selon ce courrier ?",
+      "options": [
+        "De travailler en attendant la décision finale",
+        "De voyager librement hors de l'Union Européenne",
+        "D'obtenir immédiatement la nationalité française",
+        "De suspendre le paiement des impôts"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le récépissé accorde l'autorisation provisoire de travailler jusqu'à l'issue de la demande."
+    },
+    {
+      "id": "ce_adm_12",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Toute fausse déclaration ou falsification de documents administratifs expose le contrevenant à des ___ pénales pouvant aller jusqu'à l'annulation du titre attribué.",
+      "prompt": "Complétez le texte juridique :",
+      "options": [
+        "sanctions",
+        "récompenses",
+        "autorisations",
+        "exemptions"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le terme 'sanctions pénales' désigne les punitions prévues par la loi en cas d'infraction."
+    },
+    {
+      "id": "ce_adm_13",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Avis de la Direction Générale des Finances Publiques : « Les usagers souhaitant contester le montant de leur impôt sur le revenu doivent adresser une réclamation motivée avant le 31 décembre de l'année suivant la mise en recouvrement. »",
+      "prompt": "Jusqu'à quand est-il possible de contester l'impôt de cette année ?",
+      "options": [
+        "Jusqu'au 31 décembre de l'année suivante",
+        "Pendant un mois après la réception de l'avis",
+        "Jusqu'à la fin de la semaine en cours",
+        "Indéfiniment sans aucune date limite"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La date limite de réclamation est explicitée : le 31 décembre de l'année qui suit."
+    },
+    {
+      "id": "ce_san_1",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Centre de santé municipal : Les consultations sans rendez-vous sont réservées aux urgences légères du lundi au vendredi de 8h à 10h. Pour les consultations de suivi, veuillez utiliser la plateforme de réservation en ligne.",
+      "prompt": "Comment obtenir une consultation de suivi ?",
+      "options": [
+        "En réservant sur la plateforme en ligne",
+        "En venant sans rendez-vous le matin",
+        "En téléphonant au service des Urgences 15",
+        "En demandant à la pharmacie de quartier"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Pour les consultations de suivi, le texte demande de réserver sur la plateforme en ligne."
+    },
+    {
+      "id": "ce_san_2",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Avant de passer votre examen d'imagerie médicale (IRM ou scanner), il est impératif d'informer le personnel si vous portez un ___ cardiaque.",
+      "prompt": "Complétez avec le terme médical approprié :",
+      "options": [
+        "stimulateur",
+        "pansement",
+        "thermomètre",
+        "sirop"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Un stimulateur cardiaque (pacemaker) est une contre-indication majeure pour l'examen IRM."
+    },
+    {
+      "id": "ce_san_3",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Notice de médicament : Ne pas dépasser la dose maximale de 3 grammes de paracétamol par jour chez l'adulte. Espacez la prise de chaque comprimé d'au moins 4 heures.",
+      "prompt": "Combien de temps faut-il attendre au minimum entre deux prises ?",
+      "options": [
+        "4 heures",
+        "1 heure",
+        "12 heures",
+        "24 heures"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La notice demande d'espacer la prise de chaque comprimé d'au moins 4 heures."
+    },
+    {
+      "id": "ce_san_4",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Rédigez la règle de prévention sanitaire :",
+      "words": [
+        "Lavez-vous",
+        "régulièrement",
+        "les",
+        "mains",
+        "avec",
+        "du",
+        "savon."
+      ],
+      "correctSentence": "Lavez-vous régulièrement les mains avec du savon.",
+      "explanation": "Consigne sanitaire usuelle de prévention des infections."
+    },
+    {
+      "id": "ce_san_5",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Recommandation Assurance Maladie : Pour être remboursé au taux maximal de 70 %, vous devez déclarer un médecin traitant et le consulter avant de vous rendre chez un spécialiste.",
+      "prompt": "Quelle est la condition pour obtenir le remboursement optimal ?",
+      "options": [
+        "Consulter en priorité son médecin traitant déclaré",
+        "Aller directement chez n'importe quel spécialiste",
+        "Consulter uniquement dans les hôpitaux de nuit",
+        "Présenter sa carte d'identité au pharmacien"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le parcours de soins coordonnés exige de déclarer et consulter son médecin traitant."
+    },
+    {
+      "id": "ce_san_6",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Si vous ne pouvez pas vous déplacer au cabinet médical pour des raisons d'incapacité physique, vous pouvez solliciter une consultation à ___.",
+      "prompt": "Complétez la locution d'emplacement :",
+      "options": [
+        "domicile",
+        "l'hôpital",
+        "la pharmacie",
+        "l'étranger"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Une 'consultation à domicile' signifie que le médecin se déplace chez le patient."
+    },
+    {
+      "id": "ce_san_7",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Protocole hospitalier : « L'accès aux chambres des patients en isolement infectieux est strictement restreint. Les visiteurs doivent impérativement revêtir une blouse de protection, un masque FFP2 et procéder à une friction hydroalcoolique des mains avant tout contact. »",
+      "prompt": "Que doivent faire les visiteurs avant d'entrer dans la chambre ?",
+      "options": [
+        "Mettre une blouse, un masque FFP2 et se désinfecter les mains",
+        "Présenter un test sanguin négatif de moins de 24 heures",
+        "Signer une décharge de responsabilité à l'accueil",
+        "Attendre l'autorisation écrite du médecin chef"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le protocole énumère les mesures barrières obligatoires : blouse, masque FFP2 et friction hydroalcoolique."
+    },
+    {
+      "id": "ce_san_8",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le consentement libre et éclairé du patient est une condition préalable à tout acte médical ou intervention chirurgicale, sauf en cas d'___ absolue.",
+      "prompt": "Complétez le texte avec le terme médical juridique :",
+      "options": [
+        "urgence",
+        "hésitation",
+        "accord",
+        "obligation"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "En cas d'urgence absolue mettant la vie en danger, le médecin peut intervenir sans consentement préalable."
+    },
+    {
+      "id": "ce_san_9",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez le principe d'éthique médicale :",
+      "words": [
+        "Le",
+        "secret",
+        "médical",
+        "s'impose",
+        "à",
+        "tout",
+        "professionnel",
+        "de",
+        "santé."
+      ],
+      "correctSentence": "Le secret médical s'impose à tout professionnel de santé.",
+      "explanation": "Règle fondamentale du code de déontologie médicale en France."
+    },
+    {
+      "id": "ce_san_10",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Dépliant Prévention Diabète : « Un dépistage précoce permet d'éviter l'apparition de complications vasculaires graves. Si vous présentez une fatigue persistante et une soif excessive, parlez-en à votre praticien lors de votre prochain examen annuel. »",
+      "prompt": "Quel est le bénéfice d'un dépistage précoce du diabète ?",
+      "options": [
+        "Prévenir les complications vasculaires graves",
+        "Guérir totalement la maladie en 48 heures",
+        "Éviter de prendre des médicaments au quotidien",
+        "Remplacer l'exercice physique régulier"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise qu'un dépistage précoce permet 'd'éviter l'apparition de complications vasculaires graves'."
+    },
+    {
+      "id": "ce_san_11",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Les personnes souffrant d'une Affection de Longue Durée (ALD) bénéficient d'une prise en charge à 100 % des soins liés à leur ___ par la Sécurité sociale.",
+      "prompt": "Complétez le terme administratif de santé :",
+      "options": [
+        "pathologie",
+        "vacance",
+        "retraite",
+        "profession"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le terme 'pathologie' désigne la maladie reconnue au titre de l'ALD."
+    },
+    {
+      "id": "ce_san_12",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Campagne de vaccination : « La vaccination contre la grippe saisonnière est fortement recommandée pour les personnes âgées de 65 ans et plus, ainsi que pour les personnes souffrant de maladies chroniques. Le vaccin est entièrement pris en charge sur présentation du bon d'injection. »",
+      "prompt": "À quelle condition le vaccin est-il gratuit pour les personnes ciblées ?",
+      "options": [
+        "En présentant le bon d'injection transmis par l'Assurance Maladie",
+        "En achetant au préalable d'autres médicaments en pharmacie",
+        "Uniquement sur présentation d'une attestation d'invalidité",
+        "À condition d'être vacciné dans un hôpital militaire"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le vaccin est gratuit sur simple présentation du bon d'injection."
+    },
+    {
+      "id": "ce_san_13",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez l'instruction de l'ordonnance médicale :",
+      "words": [
+        "Cessez",
+        "le",
+        "traitement",
+        "en",
+        "cas",
+        "d'effets",
+        "indésirables",
+        "persistants."
+      ],
+      "correctSentence": "Cessez le traitement en cas d'effets indésirables persistants.",
+      "explanation": "Consigne de sécurité thérapeutique adressée au patient."
+    },
+    {
+      "id": "ce_enf_1",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Carnet de correspondance scolaire : En raison de la grève nationale des transports le jeudi 17 novembre, le service de cantine ne sera pas assuré. Les enfants devront apporter un repas froid (pique-nique) s'ils restent à l'école le midi.",
+      "prompt": "Que doivent faire les parents dont les enfants restent à l'école le jeudi 17 novembre ?",
+      "options": [
+        "Leur fournir un repas froid pour le midi",
+        "Venir obligatoirement les chercher à 11h30",
+        "Payer un supplément au secrétariat de l'école",
+        "Garder les enfants à la maison toute la journée"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Comme la cantine n'est pas assurée, les élèves restant à l'école doivent apporter un pique-nique."
+    },
+    {
+      "id": "ce_enf_2",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Les enfants inscrits au service garderie du soir doivent être récupérés par leurs parents au plus tard à 18h30 auprès de l'___ référent.",
+      "prompt": "Complétez avec le terme relatif au personnel éducatif :",
+      "options": [
+        "animateur",
+        "inspecteur",
+        "comptable",
+        "chauffeur"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'animateur de la garderie est la personne chargée des enfants durant le périscolaire."
+    },
+    {
+      "id": "ce_enf_3",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Règlement intérieur de l'école primaire : L'usage des téléphones portables et des montres connectées est strictly interdit dans l'enceinte de l'établissement, y compris pendant les récréations.",
+      "prompt": "Où et quand l'usage du téléphone portable est-il interdit ?",
+      "options": [
+        "Dans toute l'école, cours de récréation comprise",
+        "Uniquement pendant les heures de classe en salle",
+        "Seulement à la cantine durant le repas",
+        "Uniquement lors des sorties sportives extérieures"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise 'dans l'enceinte de l'établissement, y compris pendant les récréations'."
+    },
+    {
+      "id": "ce_enf_4",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne du cahier de texte :",
+      "words": [
+        "Pensez",
+        "à",
+        "faire",
+        "signer",
+        "le",
+        "bulletin",
+        "trimestriel."
+      ],
+      "correctSentence": "Pensez à faire signer le bulletin trimestriel.",
+      "explanation": "Rappel fréquent adressé aux parents d'élèves."
+    },
+    {
+      "id": "ce_enf_5",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Note aux familles : La photo de classe annuelle aura lieu le mardi 5 octobre au matin. Nous vous demandons de veiller à ce que votre enfant porte une tenue correcte.",
+      "prompt": "Quand aura lieu la séance de photo de classe ?",
+      "options": [
+        "Mardi 5 octobre dans la matinée",
+        "Vendredi 8 octobre en fin d'après-midi",
+        "Pendant les vacances scolaires de Toussaint",
+        "Le premier jour de la rentrée scolaire"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le document mentionne la date et le moment précis : mardi 5 octobre au matin."
+    },
+    {
+      "id": "ce_enf_6",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Si votre enfant présente des symptômes d'allergie alimentaire, un Projet d'Accueil Individualisé (PAI) doit être signé avec le médecin ___.",
+      "prompt": "Adjectif qualifiant le médecin de l'établissement :",
+      "options": [
+        "scolaire",
+        "légal",
+        "militaire",
+        "dentiste"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le médecin scolaire est le praticien compétent pour établir le PAI en milieu éducatif."
+    },
+    {
+      "id": "ce_enf_7",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Compte-rendu du Conseil d'École : « Face à l'augmentation du trafic routier aux abords de l'école, la mairie instaurera une zone piétonne prioritaire aux heures d'entrée et de sortie des classes afin de garantir la sécurité des élèves. »",
+      "prompt": "Quel est l'objectif de l'instauration de la zone piétonne ?",
+      "options": [
+        "Sécuriser les déplacements des élèves aux heures de pointe",
+        "Réduire le nombre de retards le matin",
+        "Favoriser le stationnement des bus scolaires",
+        "Aménager de nouveaux terrains de jeu sportifs"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le compte-rendu indique clairement : 'afin de garantir la sécurité des élèves'."
+    },
+    {
+      "id": "ce_enf_8",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "L'instruction est obligatoire pour tous les enfants âgés de 3 à 16 ans résidant sur le territoire français, quelle que soit leur ___.",
+      "prompt": "Complétez la règle de droit à l'éducation :",
+      "options": [
+        "nationalité",
+        "profession",
+        "adresse",
+        "popularité"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'obligation d'instruction s'applique à tous les enfants résidant en France sans distinction de nationalité."
+    },
+    {
+      "id": "ce_enf_9",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Organisez la phrase sur l'orientation scolaire :",
+      "words": [
+        "Le",
+        "conseil",
+        "de",
+        "classe",
+        "émet",
+        "un",
+        "avis",
+        "favorable."
+      ],
+      "correctSentence": "Le conseil de classe émet un avis favorable.",
+      "explanation": "Terminologie officielle dans les procédures d'orientation des élèves."
+    },
+    {
+      "id": "ce_enf_10",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Circulaire académique : « L'attribution des bourses scolaires de collège et de lycée est soumise à un barème strict basé sur le revenu fiscal de référence de la famille et le nombre d'enfants à charge. »",
+      "prompt": "Sur quels critères principaux les bourses scolaires sont-elles accordées ?",
+      "options": [
+        "Le revenu fiscal du foyer et le nombre d'enfants à charge",
+        "Les notes obtenues par l'élève au premier trimestre",
+        "La distance entre le domicile et l'établissement scolaire",
+        "L'ancienneté d'inscription dans l'établissement"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Les bourses sont attribuées sur critères sociaux : revenu fiscal et charge de famille."
+    },
+    {
+      "id": "ce_enf_11",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "En cas de retard répété non justifié de l'élève, le chef d'établissement est tenu de transmettre un signalement aux services de l'___ académique.",
+      "prompt": "Complétez l'organe de tutelle éducative :",
+      "options": [
+        "inspection",
+        "association",
+        "gendarmerie",
+        "préfecture"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'inspection académique gère la prévention de l'absentéisme scolaire."
+    },
+    {
+      "id": "ce_enf_12",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne pédagogique :",
+      "words": [
+        "Les",
+        "parents",
+        "sont",
+        "invités",
+        "à",
+        "consulter",
+        "l'espace",
+        "numérique."
+      ],
+      "correctSentence": "Les parents sont invités à consulter l'espace numérique.",
+      "explanation": "Usage de l'ENT (Espace Numérique de Travail) pour le suivi de la scolarité."
+    },
+    {
+      "id": "ce_quo_1",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Annonce immobilière : À louer charmant studio de 25m², meublé, situé au centre-ville de Nantes. Loyer : 550 € charges comprises (eau froide et entretien des parties communes inclus).",
+      "prompt": "Qu'est-ce qui est inclus dans le montant du loyer ?",
+      "options": [
+        "L'eau froide et l'entretien des parties communes",
+        "L'électricité et le chauffage individuel gaz",
+        "L'abonnement internet et la taxe d'habitation",
+        "Le nettoyage privé du logement une fois par semaine"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'annonce mentionne 'eau froide et entretien des parties communes inclus'."
+    },
+    {
+      "id": "ce_quo_2",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "En raison d'une rupture de canalisation d'eau, la distribution sera interrompue dans votre rue de 13h à 17h. Pensez à constituer une ___ d'eau potable.",
+      "prompt": "Complétez avec le nom exprimant le stock de précaution :",
+      "options": [
+        "réserve",
+        "facture",
+        "collection",
+        "livraison"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Une 'réserve d'eau' désigne une quantité gardée en prévision d'une coupure."
+    },
+    {
+      "id": "ce_quo_3",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Offre d'emploi : Supermarché de quartier recherche un(e) caissier(ère) à temps partiel (20h/semaine). Une première expérience dans la grande distribution est souhaitée mais non obligatoire. Travail le samedi à prévoir.",
+      "prompt": "L'expérience est-elle obligatoirement requise pour postuler ?",
+      "options": [
+        "Non, elle est souhaitée mais pas obligatoire",
+        "Oui, il faut au moins 5 ans d'expérience",
+        "Oui, un diplôme de comptabilité est exigé",
+        "Non, l'offre est réservée aux étudiants sans expérience"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise 'souhaitée mais non obligatoire'."
+    },
+    {
+      "id": "ce_quo_4",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne du réseau de transport :",
+      "words": [
+        "Validez",
+        "votre",
+        "titre",
+        "de",
+        "transport",
+        "avant",
+        "de",
+        "monter."
+      ],
+      "correctSentence": "Validez votre titre de transport avant de monter.",
+      "explanation": "Consigne incontournable dans les transports en commun (bus, tram, métro)."
+    },
+    {
+      "id": "ce_quo_5",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Message de la compagnie d'électricité : Votre facture annuelle de régularisation est disponible dans votre espace client. Si vous avez opté pour le prélèvement automatique, le montant sera débité le 10 du mois prochain.",
+      "prompt": "Pour les clients en prélèvement automatique, quand le paiement sera-t-il effectué ?",
+      "options": [
+        "Le 10 du mois prochain",
+        "Immédiatement le jour même",
+        "Dans un délai de trois mois",
+        "Lors du prochain bilan annuel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le paiement automatique sera prélevé le 10 du mois suivant."
+    },
+    {
+      "id": "ce_quo_6",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour obtenir la carte de réduction jeunes pour les transports régionaux, vous devez fournir une photo d'identité et un justificatif d'___.",
+      "prompt": "Document attestant de la date de naissance :",
+      "options": [
+        "âge",
+        "adresse",
+        "emploi",
+        "paiement"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Pour une carte jeune, un justificatif d'âge (carte d'identité ou acte de naissance) est requis."
+    },
+    {
+      "id": "ce_quo_7",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Extrait de contrat de bail : « Le locataire est tenu de souscrire une assurance contre les risques locatifs (incendie, dégât des eaux, responsabilité civile) auprès d'une compagnie agréée et d'en remettre l'attestation chaque année au bailleur. »",
+      "prompt": "Quelle obligation le contrat impose-t-il au locataire ?",
+      "options": [
+        "Fournir chaque année une attestation d'assurance habitation",
+        "Prendre en charge les gros travaux de structure de l'immeuble",
+        "Héberger le propriétaire pendant ses vacances",
+        "Payer trois mois de loyer d'avance à chaque renouvellement"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le bail impose la remise annuelle de l'attestation d'assurance contre les risques locatifs."
+    },
+    {
+      "id": "ce_quo_8",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Conformément au code de la consommation, vous disposez d'un délai de rétractation de 14 jours francs pour annuler votre achat effectué en ___ sans avoir à justifier de motif.",
+      "prompt": "Mode d'achat concerné par la rétractation légale :",
+      "options": [
+        "ligne",
+        "magasin",
+        "cash",
+        "enchères"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le droit de rétractation de 14 jours s'applique principalement à la vente à distance / en ligne."
+    },
+    {
+      "id": "ce_quo_9",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez l'avis relatif à la copropriété :",
+      "words": [
+        "L'assemblée",
+        "générale",
+        "des",
+        "copropriétaires",
+        "votera",
+        "le",
+        "budget."
+      ],
+      "correctSentence": "L'assemblée générale des copropriétaires votera le budget.",
+      "explanation": "Terminologie juridique de gestion d'immeuble résidentiel."
+    },
+    {
+      "id": "ce_quo_10",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Avis de passage du livreur : « En votre absence, votre colis n'a pas pu vous être remis en main propre. Il a été déposé au point relais Voisins-Express situé au 12 rue de la Paix. Il sera conservé pendant 8 jours calendaires avant d'être retourné à l'expéditeur. »",
+      "prompt": "Combien de temps le colis reste-t-il disponible au point relais ?",
+      "options": [
+        "8 jours",
+        "1 mois",
+        "24 heures",
+        "Indéfiniment"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le colis est conservé pendant 8 jours calendaires au point relais."
+    },
+    {
+      "id": "ce_quo_11",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Les réclamations relatives à un retard de livraison doivent être formulées par lettre recommandée avec accusé de ___ dans les trois jours ouvrables suivant la réception.",
+      "prompt": "Complétez la formule de courrier sécurisé :",
+      "options": [
+        "réception",
+        "lecture",
+        "dépôt",
+        "retour"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Une 'lettre recommandée avec accusé de réception' (LRAR) est la méthode légale officielle de notification."
+    },
+    {
+      "id": "ce_quo_12",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la règle de courtoisie de voisinage :",
+      "words": [
+        "Le",
+        "bruit",
+        "excessif",
+        "est",
+        "interdit",
+        "de",
+        "nuit."
+      ],
+      "correctSentence": "Le bruit excessif est interdit de nuit.",
+      "explanation": "Règle de civilité et arrêté municipal sur la prévention des nuisances sonores."
+    },
+    {
+      "id": "gl_perso_6",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Avez-vous transmis l'attestation de logement au service des impôts ? - Oui, je la leur ai ___ hier soir par courriel.",
+      "prompt": "Choisissez la forme correcte du participe passé :",
+      "options": [
+        "envoyée",
+        "envoyé",
+        "envoyer",
+        "envoyés"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe passé s'accorde en genre et en nombre avec le COD 'l'' (l'attestation, féminin) placé avant l'auxiliaire avoir."
+    },
+    {
+      "id": "gl_perso_7",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Est-ce que votre frère s'intéresse aux cours de français organisés par la mairie ? - Oui, il ___ s'intéresse beaucoup.",
+      "prompt": "Complétez avec le pronom approprié :",
+      "options": [
+        "s'y",
+        "s'en",
+        "se le",
+        "lui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "S'intéresser 'à quelque chose' exige l'emploi du pronom de lieu/chose 'y' ('il s'y intéresse')."
+    },
+    {
+      "id": "gl_perso_8",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Combien d'exemplaires du formulaire de demande devez-vous fournir ? - Il faut ___ fournir trois.",
+      "prompt": "Complétez avec le pronom exprimant la quantité :",
+      "options": [
+        "en",
+        "les",
+        "y",
+        "des"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le pronom 'en' est obligatoire lorsqu'une quantité numérique (trois) est exprimée."
+    },
+    {
+      "id": "gl_perso_9",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la réponse :\n« Allez-vous parler de votre situation professionnelle à la conseillère ? - Oui, je vais ___ parler dès mon arrivée. »",
+      "options": [
+        "lui en",
+        "la y",
+        "l'en",
+        "en lui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Parler 'à quelqu'un' (lui) 'de quelque chose' (en) -> l'ordre des pronoms est 'lui en'."
+    },
+    {
+      "id": "gl_perso_10",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Vous avez prévenu votre propriétaire de votre départ ? - Oui, je ___ ai envoyé un courrier recommandé le mois dernier.",
+      "prompt": "Complétez avec le pronom complément d'objet indirect :",
+      "options": [
+        "lui",
+        "le",
+        "l'",
+        "y"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Prévenir/écrire 'à quelqu'un' -> le pronom COI singulier est 'lui'."
+    },
+    {
+      "id": "gl_perso_11",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Ces documents justificatifs sont très importants, gardez-___ précieusement dans votre dossier personnel.",
+      "prompt": "Pronom complément à l'impératif affirmatif :",
+      "options": [
+        "les",
+        "leur",
+        "en",
+        "y"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "À l'impératif affirmatif, le pronom COD placé après le verbe est 'les'."
+    },
+    {
+      "id": "gl_perso_12",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Placez les pronoms dans le bon ordre :",
+      "words": [
+        "Elle",
+        "nous",
+        "les",
+        "a",
+        "transmis",
+        "ce",
+        "matin."
+      ],
+      "correctSentence": "Elle nous les a transmis ce matin.",
+      "explanation": "L'ordre des pronoms compléments place 'nous' avant 'les'."
+    },
+    {
+      "id": "gl_perso_13",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Au sujet de la nouvelle réglementation sur le travail des étrangers, le préfet ___ a rappelé l'importance stricte.",
+      "prompt": "Choisissez la combinaison pronominale exacte :",
+      "options": [
+        "nous en",
+        "nous y",
+        "le nous",
+        "en nous"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Rappeler quelque chose (en) à quelqu'un (nous) -> ordre 'nous en'."
+    },
+    {
+      "id": "gl_perso_14",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Bien qu'elle soit très occupée par ses démarches, son assistant s'___ remet entièrement pour finaliser la procédure.",
+      "prompt": "Complétez la locution pronominale 's'en remettre à' :",
+      "options": [
+        "en",
+        "y",
+        "lui",
+        "elle"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'expression 's'en remettre à quelqu'un' s'utilise avec le pronom 'en'."
+    },
+    {
+      "id": "gl_perso_15",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Quelle est la substitution pronominale correcte pour :\n« N'offrez pas ces documents originaux aux agents administratifs ! »",
+      "options": [
+        "Ne les leur offrez pas !",
+        "Ne leur les offrez pas !",
+        "Ne les y offrez pas !",
+        "Ne en leur offrez pas !"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "À la forme négative de l'impératif, l'ordre des pronoms est COD (les) puis COI (leur)."
+    },
+    {
+      "id": "gl_perso_16",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Pensez-vous pouvoir régler cette taxe d'apprentissage avant la fin du mois ? - Oui, nous comptons ___ acquitter cette semaine.",
+      "prompt": "Pronom complément du verbe pronominal s'acquitter de :",
+      "options": [
+        "nous en",
+        "nous y",
+        "l'",
+        "la"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le verbe est 's'acquitter de quelque chose' -> pronom 'en' + pronom réfléchi 'nous' = 'nous en acquitter'."
+    },
+    {
+      "id": "gl_perso_17",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si vous rencontrez des obstacles lors de votre inscription, n'hésitez pas à ___ faire part à votre conseiller dédié.",
+      "prompt": "Pronom complément de faire part de :",
+      "options": [
+        "lui en",
+        "en lui",
+        "le lui",
+        "y lui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Faire part 'de quelque chose' (en) 'à quelqu'un' (lui) -> 'lui en faire part'."
+    },
+    {
+      "id": "gl_perso_18",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_perso",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la structure pronominale complexe :",
+      "words": [
+        "Il",
+        "s'y",
+        "est",
+        "engagé",
+        "devant",
+        "le",
+        "jury."
+      ],
+      "correctSentence": "Il s'y est engagé devant le jury.",
+      "explanation": "S'engager 'à quelque chose' se remplace par le pronom 'y'."
+    },
+    {
+      "id": "gl_poss_6",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "J'ai apporté ma pièce d'identité originale. Est-ce que vous avez aussi pris ___ ?",
+      "prompt": "Complétez avec le pronom possessif correspondant à 'votre pièce d'identité' :",
+      "options": [
+        "la vôtre",
+        "le vôtre",
+        "les vôtres",
+        "sa vôtre"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'La vôtre' remplace le nom féminin singulier 'votre pièce d'identité'."
+    },
+    {
+      "id": "gl_poss_7",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Parmi tous les appartements présentés par l'agence, ___ est celui qui correspond le mieux à notre budget.",
+      "prompt": "Pronom démonstratif sujet :",
+      "options": [
+        "celui-ci",
+        "celle-ci",
+        "ceux-ci",
+        "celles-ci"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celui-ci' est un pronom démonstratif masculin singulier désignant un appartement précis."
+    },
+    {
+      "id": "gl_poss_8",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Chacun doit présenter son propre dossier. Les candidats ne peuvent pas utiliser ___ d'un autre usager.",
+      "prompt": "Pronom démonstratif masculin singulier :",
+      "options": [
+        "celui",
+        "celle",
+        "ceux",
+        "celles"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celui' remplace 'le dossier'."
+    },
+    {
+      "id": "gl_poss_9",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la phrase :\n« Mes enfants étudient déjà à l'école primaire du quartier. Et ___ ? »",
+      "options": [
+        "les vôtres",
+        "la vôtre",
+        "le vôtre",
+        "les siens"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Les vôtres' remplace le nom masculin pluriel 'vos enfants'."
+    },
+    {
+      "id": "gl_poss_10",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Ces fiches de paie appartiennent à Monsieur Dupont. Ce sont ___.",
+      "prompt": "Pronom possessif correspondant à 'ses fiches' :",
+      "options": [
+        "les siennes",
+        "les siens",
+        "la sienne",
+        "le sien"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Les siennes' s'accorde au féminin pluriel avec 'fiches de paie'."
+    },
+    {
+      "id": "gl_poss_11",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la comparaison avec un pronom possessif :",
+      "words": [
+        "Leur",
+        "voiture",
+        "consomme",
+        "moins",
+        "que",
+        "la",
+        "nôtre."
+      ],
+      "correctSentence": "Leur voiture consomme moins que la nôtre.",
+      "explanation": "'La nôtre' remplace 'notre voiture'."
+    },
+    {
+      "id": "gl_poss_12",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "De toutes les démarches administratives que j'ai accomplies, ___ ont été les plus complexes et chronophages.",
+      "prompt": "Pronom démonstratif féminin pluriel :",
+      "options": [
+        "celles-ci",
+        "ceux-ci",
+        "celui-ci",
+        "celle-ci"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celles-ci' renvoie au nom féminin pluriel 'démarches'."
+    },
+    {
+      "id": "gl_poss_13",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si votre contrat de travail est à durée déterminée, sachez que ___ de mon collègue est un CDI.",
+      "prompt": "Pronom démonstratif masculin singulier :",
+      "options": [
+        "celui",
+        "celle",
+        "ceux",
+        "ce"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celui' remplace 'le contrat de travail'."
+    },
+    {
+      "id": "gl_poss_14",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Choisissez le pronom approprié :\n« Nous avons exprimé nos réserves sur ce projet. Ont-ils également exprimé ___ ? »",
+      "options": [
+        "les leurs",
+        "la leur",
+        "les siens",
+        "les vôtres"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Les leurs' remplace 'leurs réserves' (féminin pluriel)."
+    },
+    {
+      "id": "gl_poss_15",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Voici deux propositions de logement social : préférerez-vous ___ du centre-ville ou celle de la périphérie ?",
+      "prompt": "Pronom démonstratif féminin singulier :",
+      "options": [
+        "celle",
+        "celui",
+        "celles",
+        "ceux"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celle' s'accorde avec 'proposition'."
+    },
+    {
+      "id": "gl_poss_16",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Chaque usager doit assumer ses responsabilités : les fonctionnaires assument les leurs et vous devez assumer ___.",
+      "prompt": "Pronom possessif correspondant à 'vos responsabilités' :",
+      "options": [
+        "les vôtres",
+        "la vôtre",
+        "le vôtre",
+        "les leurs"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Les vôtres' s'accorde au féminin pluriel avec 'responsabilités'."
+    },
+    {
+      "id": "gl_poss_17",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la distinction démonstrative :",
+      "words": [
+        "Prenez",
+        "ce",
+        "document",
+        "et",
+        "laissez",
+        "celui-là."
+      ],
+      "correctSentence": "Prenez ce document et laissez celui-là.",
+      "explanation": "Opposition entre la proximité ('ce document') et l'éloignement ('celui-là')."
+    },
+    {
+      "id": "gl_poss_18",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_possessifs",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Complétez la formule juridique :\n« La responsabilité du bailleur est engagée, mais ___ du locataire demeure entière. »",
+      "options": [
+        "celle",
+        "celui",
+        "ceux",
+        "ce"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Celle' remplace le nom féminin 'la responsabilité'."
+    },
+    {
+      "id": "gl_rel_6",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Le formulaire cerfa ___ vous avez téléchargé sur internet doit être imprimé et signé à l'encre noire.",
+      "prompt": "Pronom relatif COD :",
+      "options": [
+        "que",
+        "qui",
+        "dont",
+        "où"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Que' est le pronom relatif COD du verbe 'télécharger' (télécharger le formulaire)."
+    },
+    {
+      "id": "gl_rel_7",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Le quartier ___ nous avons emménagé l'an dernier dispose de nombreux commerces de proximité.",
+      "prompt": "Pronom relatif de lieu :",
+      "options": [
+        "où",
+        "que",
+        "dont",
+        "qui"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Où' indique le lieu dans lequel on a emménagé."
+    },
+    {
+      "id": "gl_rel_8",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "C'est un conseiller d'orientation fort sympathique ___ m'a aidé à constituer mon dossier d'inscription.",
+      "prompt": "Pronom relatif sujet :",
+      "options": [
+        "qui",
+        "que",
+        "dont",
+        "auquel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Qui' est le pronom relatif sujet se rapportant à 'un conseiller'."
+    },
+    {
+      "id": "gl_rel_9",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la phrase :\n« La pièce justificative ___ le fonctionnaire demande une copie conforme est le passeport. »",
+      "options": [
+        "dont",
+        "que",
+        "qui",
+        "laquelle"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Demander une copie 'de' quelque chose exige le pronom relatif 'dont'."
+    },
+    {
+      "id": "gl_rel_10",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Le guichet devant ___ vous devez attendre se trouve au premier étage du bâtiment administratif.",
+      "prompt": "Pronom relatif composé masculin singulier :",
+      "options": [
+        "lequel",
+        "laquelle",
+        "lesquels",
+        "desquels"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Après la préposition 'devant', on utilise le pronom composé 'lequel' (accordé avec 'le guichet')."
+    },
+    {
+      "id": "gl_rel_11",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la phrase avec pronom relatif :",
+      "words": [
+        "C'est",
+        "la",
+        "mairie",
+        "où",
+        "j'ai",
+        "fait",
+        "ma",
+        "demande."
+      ],
+      "correctSentence": "C'est la mairie où j'ai fait ma demande.",
+      "explanation": "Pronom relatif 'où' complément de lieu."
+    },
+    {
+      "id": "gl_rel_12",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Les réformes législatives à propos ___ nous avons délibéré entreront en application le mois prochain.",
+      "prompt": "Pronom relatif composé précédé de 'de' :",
+      "options": [
+        "desquelles",
+        "lesquelles",
+        "auxquelles",
+        "duquel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "À propos 'de' + féminin pluriel ('les réformes') -> 'desquelles'."
+    },
+    {
+      "id": "gl_rel_13",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le cadre réglementaire en vertu ___ cette décision a été rendue garantit le respect des droits des usagers.",
+      "prompt": "Pronom relatif composé masculin singulier :",
+      "options": [
+        "duquel",
+        "lequel",
+        "auquel",
+        "desquels"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "En vertu 'de' + masculin singulier ('le cadre') -> 'duquel'."
+    },
+    {
+      "id": "gl_rel_14",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Choisissez le pronom relatif complexe adéquat :\n« Les conditions d'accueil ___ les usagers sont soumis doivent être améliorées sans délai. »",
+      "options": [
+        "auxquelles",
+        "desquelles",
+        "lesquelles",
+        "par lesquelles"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Être soumis 'à' + féminin pluriel ('les conditions') -> 'auxquelles'."
+    },
+    {
+      "id": "gl_rel_15",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le fonctionnaire référent ___ j'ai adressé ma réclamation officielle a accusé réception de mon dossier.",
+      "prompt": "Pronom relatif introduit par la préposition 'à' pour une personne :",
+      "options": [
+        "auquel",
+        "dont",
+        "duquel",
+        "lequel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Adresser une réclamation 'à' un fonctionnaire -> 'auquel' (ou 'à qui')."
+    },
+    {
+      "id": "gl_rel_16",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Il existe plusieurs raisons pour ___ votre dossier de demande de nationalité a été ajourné.",
+      "prompt": "Pronom relatif composé précédé de 'pour' :",
+      "options": [
+        "lesquelles",
+        "desquelles",
+        "auxquelles",
+        "quelles"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Pour + féminin pluriel ('les raisons') -> 'lesquelles'."
+    },
+    {
+      "id": "gl_rel_17",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_pronoms_relatifs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Organisez la proposition relative complexe :",
+      "words": [
+        "Voici",
+        "le",
+        "projet",
+        "auquel",
+        "nous",
+        "collaborons",
+        "activement."
+      ],
+      "correctSentence": "Voici le projet auquel nous collaborons activement.",
+      "explanation": "Collaborer 'à' un projet -> 'auquel'."
+    },
+    {
+      "id": "gl_conn_6",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Il a révisé assidûment son vocabulaire chaque soir ; ___ , il a obtenu une excellente note à l'épreuve du TEF.",
+      "prompt": "Connecteur logique de conséquence :",
+      "options": [
+        "par conséquent",
+        "cependant",
+        "en effet",
+        "bien que"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Par conséquent' marque la conséquence logique d'un effort soutenu."
+    },
+    {
+      "id": "gl_conn_7",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Les guichets de la mairie seront fermés mardi prochain ___ des travaux de rénovation de la salle d'accueil.",
+      "prompt": "Connecteur de cause nominale :",
+      "options": [
+        "en raison de",
+        "grâce à",
+        "afin de",
+        "bien que"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'En raison de' introduit une cause neutre ou négative suivie d'un groupe nominal."
+    },
+    {
+      "id": "gl_conn_8",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "___ les démarches soient longues et parfois complexes, il ne faut pas se décourager.",
+      "prompt": "Connecteur d'opposition/concession suivi du subjonctif :",
+      "options": [
+        "Bien que",
+        "Malgré",
+        "Parce que",
+        "Pourtant"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Bien que' exprime la concession et exige le mode subjonctif ('soient')."
+    },
+    {
+      "id": "gl_conn_9",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Sélectionnez le connecteur approprié :\n« Nous sommes arrivés très tôt à la préfecture, ___ nous avons pu passer parmi les premiers. »",
+      "options": [
+        "si bien que",
+        "car",
+        "bien que",
+        "faute de"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Si bien que' introduit la conséquence réalisée."
+    },
+    {
+      "id": "gl_conn_10",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "L'usager a obtenu son récépissé de titre de séjour ___ au soutien attentif de son assistante sociale.",
+      "prompt": "Connecteur de cause positive :",
+      "options": [
+        "grâce à",
+        "à cause de",
+        "en raison de",
+        "faute de"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Grâce à' introduit une cause positive qui a permis d'aboutir au succès."
+    },
+    {
+      "id": "gl_conn_11",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Formez la phrase logique avec connecteur :",
+      "words": [
+        "Il",
+        "a",
+        "réussi",
+        "grâce",
+        "à",
+        "son",
+        "travail."
+      ],
+      "correctSentence": "Il a réussi grâce à son travail.",
+      "explanation": "Connecteur de cause favorable 'grâce à'."
+    },
+    {
+      "id": "gl_conn_12",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "___ l'interdiction stricte de stationner devant la mairie, plusieurs automobilistes continuent de s'y garer.",
+      "prompt": "Preposition de concession devant un groupe nominal :",
+      "options": [
+        "Malgré",
+        "Bien que",
+        "Quoique",
+        "Pourtant"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Malgré' est une préposition de concession qui s'emploie directement devant un nom."
+    },
+    {
+      "id": "gl_conn_13",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le dossier a été rejeté par l'administration, ___ toutes les pièces justificatives eussent été fournies dans les délais.",
+      "prompt": "Connecteur soutenu de concession avec subjonctif :",
+      "options": [
+        "bien que",
+        "car",
+        "par conséquent",
+        "en somme"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Bien que' régit le subjonctif ('eussent été')."
+    },
+    {
+      "id": "gl_conn_14",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Choisissez le connecteur d'opposition formel :\n« Le candidat possède un excellent niveau à l'oral ; ___ , ses compétences en expression écrite restent insuffisantes. »",
+      "options": [
+        "en revanche",
+        "ainsi",
+        "en effet",
+        "c'est pourquoi"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'En revanche' marque une opposition nette et formelle entre deux qualités/compétences."
+    },
+    {
+      "id": "gl_conn_15",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "L'administration a simplifié les procédures d'inscription en ligne ___ réduire le temps d'attente aux guichets.",
+      "prompt": "Connecteur de but suivi de l'infinitif :",
+      "options": [
+        "afin de",
+        "afin qu'",
+        "parce que",
+        "de sorte que"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Afin de' introduit un objectif/but suivi d'un verbe à l'infinitif ('réduire')."
+    },
+    {
+      "id": "gl_conn_16",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "___ de preuves matérielles suffisantes pour étayer sa réclamation, la demande a été classée sans suite.",
+      "prompt": "Locution prépositive de manque/absence :",
+      "options": [
+        "Faute",
+        "Grâce",
+        "À cause",
+        "En vue"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Faute de' indique l'absence ou le manque de quelque chose."
+    },
+    {
+      "id": "gl_conn_17",
+      "categoryId": "grammaire_lexique",
+      "subcategoryId": "gl_connecteurs",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la structure d'alternative :",
+      "words": [
+        "Soit",
+        "vous",
+        "payez",
+        "soit",
+        "vous",
+        "contestez."
+      ],
+      "correctSentence": "Soit vous payez soit vous contestez.",
+      "explanation": "Double connecteur d'alternative 'soit ... soit ...'."
+    },
+    {
+      "id": "conj_1_6",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour obtenir votre badge d'accès, vous ___ votre formulaire au secrétariat avant vendredi.",
+      "prompt": "Verbe déposer au futur simple avec 'vous' :",
+      "options": [
+        "déposerez",
+        "déposez",
+        "déposeriez",
+        "avez déposé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le futur simple du verbe déposer (1er groupe) avec 'vous' prend la terminaison '-erez' (déposerez)."
+    },
+    {
+      "id": "conj_1_7",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "L'année dernière, nous ___ notre premier logement dans le centre-ville de Toulouse.",
+      "prompt": "Verbe louer au passé composé avec 'nous' :",
+      "options": [
+        "avons loué",
+        "louions",
+        "louerons",
+        "avons louer"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Action ponctuelle et terminée dans le passé -> passé composé 'avons loué'."
+    },
+    {
+      "id": "conj_1_8",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quel est l'imparfait du verbe 'travailler' avec 'ils/elles' ?",
+      "options": [
+        "travaillaient",
+        "travaillent",
+        "travailleront",
+        "ont travaillé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'imparfait du verbe travailler à la 3ème personne du pluriel s'écrit 'travaillaient'."
+    },
+    {
+      "id": "conj_1_9",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Il est indispensable que tu ___ tes justificatifs de domicile originaux au rendez-vous.",
+      "prompt": "Verbe apporter au subjonctif présent avec 'tu' :",
+      "options": [
+        "apportes",
+        "apporteras",
+        "apportais",
+        "apporte"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La tournure 'il est indispensable que tu' exige le subjonctif présent (apportes)."
+    },
+    {
+      "id": "conj_1_10",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la phrase :\n« Si vous avez un doute, ___ le service client au 0800 123 456. »",
+      "options": [
+        "appelez",
+        "appeler",
+        "appellerez",
+        "avez appelé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Consigne/conseil adressé à la 2ème personne du pluriel -> Impératif 'appelez'."
+    },
+    {
+      "id": "conj_1_11",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pendant que le fonctionnaire enregistrait notre dossier, nous ___ poliment dans la salle d'attente.",
+      "prompt": "Verbe patienter à l'imparfait avec 'nous' :",
+      "options": [
+        "patientions",
+        "patientons",
+        "patienterons",
+        "avons patienté"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Action continue/descriptive dans le passé simultanée à une autre action -> Imparfait 'patientions'."
+    },
+    {
+      "id": "conj_1_12",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Dès que les démarches seront terminées, les agents ___ l'attestation définitive par la poste.",
+      "prompt": "Verbe envoyer au futur simple avec 'ils/elles' :",
+      "options": [
+        "enverront",
+        "envoyaient",
+        "ont envoyé",
+        "envoient"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le verbe envoyer a un radical irrégulier au futur simple (enverr-) -> 'ils enverront'."
+    },
+    {
+      "id": "conj_1_13",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Bien qu'il ___ attentivement tous ses relevés bancaires, une erreur de prélèvement lui a échappé.",
+      "prompt": "Verbe vérifier au subjonctif présent avec 'il' :",
+      "options": [
+        "vérifie",
+        "vérifiait",
+        "vérifiera",
+        "a vérifié"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La conjonction 'bien que' est suivie du subjonctif présent : qu'il vérifie."
+    },
+    {
+      "id": "conj_1_14",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Si les usagers avaient mieux préparé leurs dossiers, ils n'___ pas autant de temps au guichet.",
+      "options": [
+        "auraient pas perdu",
+        "perdraient",
+        "auront perdu",
+        "perdent"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse passé irréelle : Si + plus-que-parfait ..., conditionnel passé (auraient perdu)."
+    },
+    {
+      "id": "conj_1_15",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Avant que la commission de validation ne ___ sur votre dossier, vous pouvez transmettre un complément d'information.",
+      "prompt": "Verbe se prononcer au subjonctif présent avec 'elle' :",
+      "options": [
+        "se prononce",
+        "se prononcera",
+        "s'est prononcée",
+        "se prononçait"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La conjonction 'avant que' exige le subjonctif présent (se prononce)."
+    },
+    {
+      "id": "conj_1_16",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Nous regrettons vivement que le guichet central ___ ses portes à 16h au lieu de 17h.",
+      "prompt": "Verbe fermer au subjonctif présent avec 'il' :",
+      "options": [
+        "ferme",
+        "fermait",
+        "fermera",
+        "a fermé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'expression de sentiment/regret 'nous regrettons que' est suivie du subjonctif présent (ferme)."
+    },
+    {
+      "id": "conj_1_17",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Forme exacte du verbe 'commencer' à la 1ère personne du pluriel (nous) au passé simple :",
+      "options": [
+        "nous commençâmes",
+        "nous commencions",
+        "nous avons commencé",
+        "nous commencerons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le passé simple des verbes du 1er groupe avec nous prend la terminaison -âmes avec la cédille sous le c (commençâmes)."
+    },
+    {
+      "id": "conj_1_18",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_1er_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si la préfecture acceptait notre demande de recours, nous ___ immédiatement nos activités professionnelles.",
+      "prompt": "Verbe commencer au conditionnel présent avec 'nous' :",
+      "options": [
+        "commencerions",
+        "commençons",
+        "commencerons",
+        "étions commencés"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse au présent (Si + imparfait) suivie du conditionnel présent (commencerions)."
+    },
+    {
+      "id": "conj_2_6",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Après avoir étudié votre candidature avec soin, le directeur ___ de vous accorder cet entretien.",
+      "prompt": "Verbe choisir au passé composé avec 'il' :",
+      "options": [
+        "a choisi",
+        "choisissait",
+        "choisira",
+        "a choisit"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Passé composé des verbes du 2ème groupe : auxiliaire avoir + participe passé en -i (a choisi)."
+    },
+    {
+      "id": "conj_2_7",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Tous les ans, les services municipaux ___ le centre-ville pour les fêtes de fin d'année.",
+      "prompt": "Verbe embellir au présent avec 'ils' :",
+      "options": [
+        "embellissent",
+        "embelliront",
+        "embellissaient",
+        "embellissent"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Au présent de l'indicatif, le pluriel des verbes du 2ème groupe fait '-issent' (embellissent)."
+    },
+    {
+      "id": "conj_2_8",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Complétez la phrase :\n« Si vous travaillez régulièrement, vous ___ vos connaissances en français. »",
+      "options": [
+        "enrichirez",
+        "enrichissez",
+        "enrichiriez",
+        "enrichissiez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse Si + présent suivie du futur simple (enrichirez)."
+    },
+    {
+      "id": "conj_2_9",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour réussir votre démarche, il convient que vous ___ toutes les instructions données par l'agent.",
+      "prompt": "Verbe accomplir au subjonctif présent avec 'vous' :",
+      "options": [
+        "accomplissiez",
+        "accomplissez",
+        "accomplirez",
+        "accomplissiez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif présent des verbes du 2ème groupe avec 'vous' se termine par '-issiez' (accomplissiez)."
+    },
+    {
+      "id": "conj_2_10",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Autrefois, la mairie ___ l'heure de fermeture des bureaux par une sonnerie.",
+      "prompt": "Verbe avertir à l'imparfait avec 'elle' :",
+      "options": [
+        "avertissait",
+        "avertit",
+        "avertira",
+        "a averti"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'imparfait des verbes du 2ème groupe s'écrit avec '-issait' à la 3ème personne du singulier (avertissait)."
+    },
+    {
+      "id": "conj_2_11",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quel est le participe présent du verbe 'finir' ?",
+      "options": [
+        "finissant",
+        "fini",
+        "finissait",
+        "finira"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe présent du 2ème groupe se termine par -issant (finissant)."
+    },
+    {
+      "id": "conj_2_12",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Il est impératif que les usagers ___ leur dossier administratif avant la fin du mois calendaire.",
+      "prompt": "Verbe finir au subjonctif présent avec 'ils' :",
+      "options": [
+        "finissent",
+        "finiront",
+        "finissaient",
+        "ont fini"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La structure 'il est impératif que' demande le subjonctif présent (qu'ils finissent)."
+    },
+    {
+      "id": "conj_2_13",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Forme exacte de 'réussir' au conditionnel passé 1ère personne du singulier (j') :",
+      "options": [
+        "j'aurais réussi",
+        "j'aurai réussi",
+        "je réussirais",
+        "j'avais réussi"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Conditionnel passé : auxiliaire avoir au conditionnel (j'aurais) + participe passé (réussi)."
+    },
+    {
+      "id": "conj_2_14",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si nous avions été avertis à temps du changement de procédure, nous n'___ pas de la sorte.",
+      "prompt": "Verbe agir au conditionnel passé avec 'nous' :",
+      "options": [
+        "aurions pas agi",
+        "agirons pas",
+        "agissions pas",
+        "avons pas agi"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Si + plus-que-parfait ..., conditionnel passé (nous n'aurions pas agi)."
+    },
+    {
+      "id": "conj_2_15",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Afin que tous les candidats ___ le même niveau d'information, une brochure explicative leur est distribuée.",
+      "prompt": "Verbe réunir au subjonctif présent avec 'ils' :",
+      "options": [
+        "réunissent",
+        "réuniront",
+        "réunissaient",
+        "ont réuni"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Afin que' est suivi du subjonctif présent (qu'ils réunissent)."
+    },
+    {
+      "id": "conj_2_16",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Quelle est la conjugaison du verbe 'obéir' au futur antérieur avec 'elle' ?",
+      "options": [
+        "elle aura obéi",
+        "elle aurait obéi",
+        "elle obéira",
+        "elle avait obéi"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Futur antérieur : auxiliaire avoir au futur simple (elle aura) + participe passé (obéi)."
+    },
+    {
+      "id": "conj_2_17",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Bien que le préfet ___ l'accès à certaines prestations aux seuls résidents réguliers, des recours restent possibles.",
+      "prompt": "Verbe définir au subjonctif présent avec 'il' :",
+      "options": [
+        "définisse",
+        "définissait",
+        "définira",
+        "a défini"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Bien que' régit le subjonctif présent : qu'il définisse."
+    },
+    {
+      "id": "conj_2_18",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_2eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si la municipalité augmentait le budget des écoles, les directeurs ___ les installations sportives.",
+      "prompt": "Verbe agrandir au conditionnel présent avec 'ils' :",
+      "options": [
+        "agrandiraient",
+        "agrandissent",
+        "agrandiront",
+        "ont agrandi"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Si + imparfait ..., conditionnel présent (agrandiraient)."
+    },
+    {
+      "id": "conj_3_6",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Chaque matin, des dizaines d'usagers ___ devant les portes de la sous-préfecture avant l'ouverture.",
+      "prompt": "Verbe attendre au présent avec 'ils' :",
+      "options": [
+        "attendent",
+        "attendront",
+        "attendaient",
+        "ont attendu"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Au présent de l'indicatif, le verbe attendre avec 'ils' donne 'ils attendent'."
+    },
+    {
+      "id": "conj_3_7",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Hier, le conseiller m'a dit qu'il ___ mon dossier de demande d'aide sociale dès lundi.",
+      "prompt": "Verbe prendre au futur simple avec 'il' :",
+      "options": [
+        "prendra",
+        "prenait",
+        "a pris",
+        "prenne"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Action future rapportée dans le discours -> futur simple 'prendra'."
+    },
+    {
+      "id": "conj_3_8",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quel est le passé composé du verbe 'partir' avec 'nous' (masculin) ?",
+      "options": [
+        "nous sommes partis",
+        "nous avons parti",
+        "nous partions",
+        "nous partirons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le verbe partir se conjugue au passé composé avec l'auxiliaire être (nous sommes partis)."
+    },
+    {
+      "id": "conj_3_9",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pendant son séjour en France, elle ___ régulièrement à des ateliers de conversation en français.",
+      "prompt": "Verbe suivre à l'imparfait avec 'elle' :",
+      "options": [
+        "suivait",
+        "suivra",
+        "a suivi",
+        "suive"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Habitude passée -> Imparfait du verbe suivre : 'elle suivait'."
+    },
+    {
+      "id": "conj_3_10",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Forme exacte du verbe 'mettre' à la 2ème personne du pluriel (vous) à l'impératif présent :",
+      "options": [
+        "mettez",
+        "mettiez",
+        "mettrez",
+        "avez mis"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "À l'impératif présent avec vous, le verbe mettre s'écrit 'mettez'."
+    },
+    {
+      "id": "conj_3_11",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Avant de quitter le guichet, n'oubliez pas de ___ tous vos originaux.",
+      "prompt": "Verbe reprendre à l'infinitif présent :",
+      "options": [
+        "reprendre",
+        "reprenez",
+        "repris",
+        "reprendrez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Après la préposition 'de', le verbe se met à l'infinitif (reprendre)."
+    },
+    {
+      "id": "conj_3_12",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Il est peu probable que les services préfectoraux ___ à votre demande dans un délai inférieur à un mois.",
+      "prompt": "Verbe répondre au subjonctif présent avec 'ils' :",
+      "options": [
+        "répondent",
+        "répondront",
+        "répondaient",
+        "ont répondu"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Il est peu probable que' est suivi du subjonctif présent : qu'ils répondent."
+    },
+    {
+      "id": "conj_3_13",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Conjugaison du verbe 'éteindre' au subjonctif présent avec 'vous' :",
+      "options": [
+        "que vous éteigniez",
+        "que vous éteignez",
+        "que vous éteindrez",
+        "que vous eussiez éteint"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Au subjonctif présent, le radical de éteindre avec vous est éteign- : que vous éteigniez."
+    },
+    {
+      "id": "conj_3_14",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si les usagers lisaient attentivement la notice, ils ___ facilement la procédure à suivre.",
+      "prompt": "Verbe comprendre au conditionnel présent avec 'ils' :",
+      "options": [
+        "comprendraient",
+        "comprenaient",
+        "comprendront",
+        "ont compris"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Si + imparfait ..., conditionnel présent (comprendraient)."
+    },
+    {
+      "id": "conj_3_15",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Bien qu'il ___ son titre de séjour à temps, le récépissé tardait à lui être remis.",
+      "prompt": "Verbe attendre au plus-que-parfait avec 'il' :",
+      "options": [
+        "avait attendu",
+        "attendra",
+        "attendit",
+        "attende"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Antériorité dans le passé au mode indicatif/subjonctif : avait attendu."
+    },
+    {
+      "id": "conj_3_16",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Quel est le participe passé du verbe 'résoudre' ?",
+      "options": [
+        "résolu",
+        "résous",
+        "résolvant",
+        "résolue"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le participe passé du verbe résoudre est 'résolu'."
+    },
+    {
+      "id": "conj_3_17",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_3eme_groupe",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si la préfecture ne recevait pas le document demandé, elle ___ la procédure d'instruction.",
+      "prompt": "Verbe suspendre au conditionnel présent avec 'elle' :",
+      "options": [
+        "suspendrait",
+        "suspendra",
+        "suspendait",
+        "a suspendu"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Hypothèse au présent (Si + imparfait) suivie du conditionnel présent (suspendrait)."
+    },
+    {
+      "id": "conj_irr_6",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour pouvoir vous inscrire sur les listes électorales, il faut que vous ___ au moins 18 ans.",
+      "prompt": "Verbe avoir au subjonctif présent avec 'vous' :",
+      "options": [
+        "ayez",
+        "avez",
+        "aurez",
+        "aviez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif du verbe avoir avec vous s'écrit 'ayez'."
+    },
+    {
+      "id": "conj_irr_7",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Demain matin, le conseiller d'insertion ___ un point complet sur votre recherche d'emploi.",
+      "prompt": "Verbe faire au futur simple avec 'il' :",
+      "options": [
+        "fera",
+        "faisait",
+        "a fait",
+        "fasse"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le futur simple du verbe faire a pour radical fer- (il fera)."
+    },
+    {
+      "id": "conj_irr_8",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quelle est la forme de 'devoir' à l'imparfait avec 'nous' ?",
+      "options": [
+        "devions",
+        "devons",
+        "devrons",
+        "avons dû"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "À l'imparfait, le verbe devoir avec nous s'écrit 'nous devions'."
+    },
+    {
+      "id": "conj_irr_9",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Si vous désirez obtenir un rendez-vous rapide, vous ___ contacter le secrétariat dès 8 heures.",
+      "prompt": "Verbe pouvoir au présent de l'indicatif avec 'vous' :",
+      "options": [
+        "pouvez",
+        "pourrez",
+        "pouviez",
+        "puissiez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Présent de l'indicatif de pouvoir : vous pouvez."
+    },
+    {
+      "id": "conj_irr_10",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Quel est le passé composé du verbe 'savoir' avec 'je' ?",
+      "options": [
+        "j'ai su",
+        "je savais",
+        "je saurai",
+        "je sus"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le passé composé de savoir est formé avec avoir + su (j'ai su)."
+    },
+    {
+      "id": "conj_irr_11",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Il est indispensable que les usagers ___ conscients des délais d'instruction de leurs demandes.",
+      "prompt": "Verbe être au subjonctif présent avec 'ils' :",
+      "options": [
+        "soient",
+        "sont",
+        "seront",
+        "étaient"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Subjonctif présent du verbe être : qu'ils soient."
+    },
+    {
+      "id": "conj_irr_12",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Je doute fort qu'ils ___ remplir ce formulaire complexe sans l'aide d'un écrivain public.",
+      "prompt": "Verbe pouvoir au subjonctif présent avec 'ils' :",
+      "options": [
+        "puissent",
+        "pouvaient",
+        "pourront",
+        "peuvent"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le verbe douter demande le subjonctif : qu'ils puissent."
+    },
+    {
+      "id": "conj_irr_13",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Forme exacte de 'vouloir' au subjonctif présent 2ème personne du pluriel (vous) :",
+      "options": [
+        "veuilliez",
+        "vouliez",
+        "voudrez",
+        "voulez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif de vouloir avec vous s'écrit 'veuilliez' (comme dans 'veuillez agréer')."
+    },
+    {
+      "id": "conj_irr_14",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si vous aviez prévenu la mairie de votre changement d'adresse, vous ___ reçu votre convocation à temps.",
+      "prompt": "Verbe avoir au conditionnel passé avec 'vous' :",
+      "options": [
+        "auriez",
+        "aurez",
+        "aviez",
+        "étiez"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Si + plus-que-parfait ..., conditionnel passé (vous auriez reçu)."
+    },
+    {
+      "id": "conj_irr_15",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Bien que le fonctionnaire ___ faire preuve de bienveillance, le règlement lui impose des contraintes strictes.",
+      "prompt": "Verbe vouloir au subjonctif présent avec 'il' :",
+      "options": [
+        "veuille",
+        "voulait",
+        "voudra",
+        "veut"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Subjonctif présent du verbe vouloir : qu'il veuille."
+    },
+    {
+      "id": "conj_irr_16",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Conjugaison de 'savoir' au subjonctif présent avec 'nous' :",
+      "options": [
+        "sachions",
+        "savions",
+        "saurons",
+        "sachons"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le subjonctif de savoir avec nous est 'sachions'."
+    },
+    {
+      "id": "conj_irr_17",
+      "categoryId": "conjugaison",
+      "subcategoryId": "conj_irreguliers",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Si la situation administrative exigeait des vérifications complémentaires, le préfet ___ décider d'un ajournement.",
+      "prompt": "Verbe pouvoir au conditionnel présent avec 'il' :",
+      "options": [
+        "pourrait",
+        "pouvait",
+        "pourra",
+        "puisse"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Si + imparfait ..., conditionnel présent (pourrait)."
+    },
+    {
+      "id": "ee_adm_6",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Formulez le début d'une lettre administrative :",
+      "words": [
+        "Madame,",
+        "Monsieur,",
+        "Je",
+        "vous",
+        "écris",
+        "au",
+        "sujet",
+        "de",
+        "mon",
+        "dossier."
+      ],
+      "correctSentence": "Madame, Monsieur, Je vous écris au sujet de mon dossier.",
+      "explanation": "Formule d'amorce standard pour une correspondance administrative."
+    },
+    {
+      "id": "ee_adm_7",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez une attestation d'inscription :",
+      "words": [
+        "Je",
+        "souhaite",
+        "recevoir",
+        "une",
+        "attestation",
+        "d'inscription",
+        "par",
+        "courriel."
+      ],
+      "correctSentence": "Je souhaite recevoir une attestation d'inscription par courriel.",
+      "explanation": "Demande de document administratif clair et poli."
+    },
+    {
+      "id": "ee_adm_8",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Précisez la pièce jointe au courrier :",
+      "words": [
+        "Veuillez",
+        "trouver",
+        "ci-joint",
+        "la",
+        "copie",
+        "de",
+        "mon",
+        "passeport."
+      ],
+      "correctSentence": "Veuillez trouver ci-joint la copie de mon passeport.",
+      "explanation": "Formule consacrée pour transmettre un justificatif."
+    },
+    {
+      "id": "ee_adm_9",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Informez de votre changement d'adresse :",
+      "words": [
+        "Je",
+        "vous",
+        "informe",
+        "de",
+        "mon",
+        "changement",
+        "d'adresse",
+        "domiciliaire."
+      ],
+      "correctSentence": "Je vous informe de mon changement d'adresse domiciliaire.",
+      "explanation": "Déclaration formelle de modification d'état civil/résidence."
+    },
+    {
+      "id": "ee_adm_10",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Formulez une demande d'échéancier de paiement :",
+      "words": [
+        "Serait-il",
+        "possible",
+        "d'obtenir",
+        "un",
+        "échéancier",
+        "de",
+        "paiement",
+        "mensuel ?"
+      ],
+      "correctSentence": "Serait-il possible d'obtenir un échéancier de paiement mensuel ?",
+      "explanation": "Demande courtoise de facilité de règlement au conditionnel."
+    },
+    {
+      "id": "ee_adm_11",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Indiquez vos coordonnées téléphoniques :",
+      "words": [
+        "Vous",
+        "pouvez",
+        "me",
+        "joindre",
+        "au",
+        "numéro",
+        "indiqué",
+        "ci-dessous."
+      ],
+      "correctSentence": "Vous pouvez me joindre au numéro indiqué ci-dessous.",
+      "explanation": "Indication pratique de contact."
+    },
+    {
+      "id": "ee_adm_12",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Formulez la prise de rendez-vous :",
+      "words": [
+        "Je",
+        "souhaiterais",
+        "solliciter",
+        "un",
+        "rendez-vous",
+        "avec",
+        "un",
+        "conseiller."
+      ],
+      "correctSentence": "Je souhaiterais solliciter un rendez-vous avec un conseiller.",
+      "explanation": "Demande d'entretien officiel avec politesse B1."
+    },
+    {
+      "id": "ee_adm_13",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez une réclamation formelle :",
+      "words": [
+        "Je",
+        "conteste",
+        "formellement",
+        "la",
+        "décision",
+        "d'ajournement",
+        "de",
+        "mon",
+        "recours."
+      ],
+      "correctSentence": "Je conteste formellement la décision d'ajournement de mon recours.",
+      "explanation": "Expression juridique de contestation d'une décision administrative."
+    },
+    {
+      "id": "ee_adm_14",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Rédigez la formule de salutation soutenue :",
+      "words": [
+        "Veuillez",
+        "agréer,",
+        "Monsieur",
+        "le",
+        "Préfet,",
+        "l'expression",
+        "de",
+        "ma",
+        "haute",
+        "considération."
+      ],
+      "correctSentence": "Veuillez agréer, Monsieur le Préfet, l'expression de ma haute considération.",
+      "explanation": "Formule de politesse protocolaire adressée à une autorité administrative."
+    },
+    {
+      "id": "ee_adm_15",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Justifiez un retard de transmission de document :",
+      "words": [
+        "En",
+        "raison",
+        "d'un",
+        "retard",
+        "postal,",
+        "je",
+        "n'ai",
+        "pu",
+        "transmettre",
+        "la",
+        "pièce."
+      ],
+      "correctSentence": "En raison d'un retard postal, je n'ai pu transmettre la pièce.",
+      "explanation": "Justification formelle utilisant le ne littéraire sans pas."
+    },
+    {
+      "id": "ee_adm_16",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Exprimez une réserve d'usage juridique :",
+      "words": [
+        "Sous",
+        "réserve",
+        "de",
+        "l'examen",
+        "approfondi",
+        "des",
+        "pièces",
+        "déposées."
+      ],
+      "correctSentence": "Sous réserve de l'examen approfondi des pièces déposées.",
+      "explanation": "Clause de réserve administrative courante."
+    },
+    {
+      "id": "ee_adm_17",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Sollicitez un réexamen gracieux :",
+      "words": [
+        "Je",
+        "sollicite",
+        "un",
+        "réexamen",
+        "gracieux",
+        "de",
+        "mon",
+        "dossier",
+        "de",
+        "demande."
+      ],
+      "correctSentence": "Je sollicite un réexamen gracieux de mon dossier de demande.",
+      "explanation": "Demande officielle de recours administratif gracieux."
+    },
+    {
+      "id": "ee_adm_18",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_admin",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Rappelez le cadre légal du dossier :",
+      "words": [
+        "Conformément",
+        "aux",
+        "dispositions",
+        "légales,",
+        "mon",
+        "dossier",
+        "est",
+        "complet."
+      ],
+      "correctSentence": "Conformément aux dispositions légales, mon dossier est complet.",
+      "explanation": "Référence explicite à la réglementation en vigueur."
+    },
+    {
+      "id": "ee_tra_6",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Postulez à une offre d'emploi :",
+      "words": [
+        "Je",
+        "vous",
+        "adresse",
+        "ma",
+        "candidature",
+        "pour",
+        "le",
+        "poste",
+        "proposé."
+      ],
+      "correctSentence": "Je vous adresse ma candidature pour le poste proposé.",
+      "explanation": "Formule classique de lettre de motivation."
+    },
+    {
+      "id": "ee_tra_7",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Prévenez d'une absence pour maladie :",
+      "words": [
+        "Je",
+        "ne",
+        "pourrai",
+        "pas",
+        "venir",
+        "travailler",
+        "aujourd'hui",
+        "car",
+        "je",
+        "suis",
+        "malade."
+      ],
+      "correctSentence": "Je ne pourrai pas venir travailler aujourd'hui car je suis malade.",
+      "explanation": "Message simple et clair au responsable d'équipe."
+    },
+    {
+      "id": "ee_tra_8",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez une confirmation de réunion :",
+      "words": [
+        "Pouvez-vous",
+        "me",
+        "confirmer",
+        "l'heure",
+        "de",
+        "la",
+        "réunion",
+        "de",
+        "demain ?"
+      ],
+      "correctSentence": "Pouvez-vous me confirmer l'heure de la réunion de demain ?",
+      "explanation": "Demande de précision professionnelle."
+    },
+    {
+      "id": "ee_tra_9",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Confirmez votre présence à un entretien :",
+      "words": [
+        "Je",
+        "vous",
+        "confirme",
+        "ma",
+        "présence",
+        "à",
+        "l'entretien",
+        "du",
+        "mardi",
+        "10."
+      ],
+      "correctSentence": "Je vous confirme ma présence à l'entretien du mardi 10.",
+      "explanation": "Réponse affirmative formelle à une convocation d'embauche."
+    },
+    {
+      "id": "ee_tra_10",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez une attestation d'employeur :",
+      "words": [
+        "Je",
+        "souhaiterais",
+        "obtenir",
+        "une",
+        "attestation",
+        "d'employeur",
+        "pour",
+        "mes",
+        "démarches."
+      ],
+      "correctSentence": "Je souhaiterais obtenir une attestation d'employeur pour mes démarches.",
+      "explanation": "Demande de document RH usuel."
+    },
+    {
+      "id": "ee_tra_11",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Remerciez après un entretien d'embauche :",
+      "words": [
+        "Je",
+        "vous",
+        "remercie",
+        "pour",
+        "le",
+        "temps",
+        "accordé",
+        "lors",
+        "de",
+        "notre",
+        "échange."
+      ],
+      "correctSentence": "Je vous remercie pour le temps accordé lors de notre échange.",
+      "explanation": "Email de suivi de candidature très apprécié des recuteurs."
+    },
+    {
+      "id": "ee_tra_12",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez une proposition d'amélioration professionnelle :",
+      "words": [
+        "Il",
+        "serait",
+        "opportun",
+        "d'optimiser",
+        "l'organisation",
+        "du",
+        "service",
+        "logistique."
+      ],
+      "correctSentence": "Il serait opportun d'optimiser l'organisation du service logistique.",
+      "explanation": "Proposition constructive dans un cadre managérial B2."
+    },
+    {
+      "id": "ee_tra_13",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Exprimez une disponibilité immédiate pour prendre un poste :",
+      "words": [
+        "Je",
+        "suis",
+        "immédiatement",
+        "disponible",
+        "pour",
+        "occuper",
+        "ces",
+        "nouvelles",
+        "fonctions."
+      ],
+      "correctSentence": "Je suis immédiatement disponible pour occuper ces nouvelles fonctions.",
+      "explanation": "Argument fort lors d'un recrutement."
+    },
+    {
+      "id": "ee_tra_14",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Demandez un aménagement de temps de travail :",
+      "words": [
+        "Je",
+        "sollicite",
+        "un",
+        "aménagement",
+        "de",
+        "mon",
+        "temps",
+        "de",
+        "travail",
+        "hebdomadaire."
+      ],
+      "correctSentence": "Je sollicite un aménagement de mon temps de travail hebdomadaire.",
+      "explanation": "Demande formelle de modification de contrat/planning."
+    },
+    {
+      "id": "ee_tra_15",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Transmettez un rapport d'activité mensuel :",
+      "words": [
+        "Veuillez",
+        "trouver",
+        "ci-joint",
+        "le",
+        "rapport",
+        "synthétique",
+        "de",
+        "nos",
+        "résultats."
+      ],
+      "correctSentence": "Veuillez trouver ci-joint le rapport synthétique de nos résultats.",
+      "explanation": "Communication interne formelle de direction."
+    },
+    {
+      "id": "ee_tra_16",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez une démission dans le respect du préavis :",
+      "words": [
+        "Je",
+        "vous",
+        "informe",
+        "de",
+        "ma",
+        "décision",
+        "de",
+        "démissionner",
+        "de",
+        "mes",
+        "fonctions."
+      ],
+      "correctSentence": "Je vous informe de ma décision de démissionner de mes fonctions.",
+      "explanation": "Notification légale de rupture de contrat de travail."
+    },
+    {
+      "id": "ee_tra_17",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Justifiez un écart dans un planning de livraison :",
+      "words": [
+        "Ce",
+        "décalage",
+        "s'explique",
+        "par",
+        "une",
+        "rupture",
+        "imprévue",
+        "de",
+        "nos",
+        "approvisionnements."
+      ],
+      "correctSentence": "Ce décalage s'explique par une rupture imprévue de nos approvisionnements.",
+      "explanation": "Explication professionnelle d'un imprévu opérationnel."
+    },
+    {
+      "id": "ee_tra_18",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_travail",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Concluez un message d'information RH :",
+      "words": [
+        "Restant",
+        "à",
+        "votre",
+        "disposition",
+        "pour",
+        "tout",
+        "entretien",
+        "complémentaire."
+      ],
+      "correctSentence": "Restant à votre disposition pour tout entretien complémentaire.",
+      "explanation": "Formule participiale de conclusion d'email pro."
+    },
+    {
+      "id": "ee_san_enf_6",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Prévenez le professeur d'un retard de votre enfant :",
+      "words": [
+        "Mon",
+        "fils",
+        "arrivera",
+        "en",
+        "retard",
+        "ce",
+        "matin",
+        "en",
+        "raison",
+        "d'un",
+        "rendez-vous."
+      ],
+      "correctSentence": "Mon fils arrivera en retard ce matin en raison d'un rendez-vous.",
+      "explanation": "Mot d'information scolaire simple."
+    },
+    {
+      "id": "ee_san_enf_7",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Justifiez l'absence de votre fille à la cantine :",
+      "words": [
+        "Ma",
+        "fille",
+        "ne",
+        "mangera",
+        "pas",
+        "à",
+        "la",
+        "cantine",
+        "ce",
+        "jeudi."
+      ],
+      "correctSentence": "Ma fille ne mangera pas à la cantine ce jeudi.",
+      "explanation": "Annulation de repas scolaire."
+    },
+    {
+      "id": "ee_san_enf_8",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez l'autorisation de sortie anticipée :",
+      "words": [
+        "Merci",
+        "d'autoriser",
+        "mon",
+        "enfant",
+        "à",
+        "sortir",
+        "à",
+        "15h30."
+      ],
+      "correctSentence": "Merci d'autoriser mon enfant à sortir à 15h30.",
+      "explanation": "Demande d'autorisation de sortie dans le carnet de correspondance."
+    },
+    {
+      "id": "ee_san_enf_9",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Signalez une allergie au médecin de la crèche :",
+      "words": [
+        "Mon",
+        "enfant",
+        "est",
+        "allergique",
+        "aux",
+        "produits",
+        "laitiers."
+      ],
+      "correctSentence": "Mon enfant est allergique aux produits laitiers.",
+      "explanation": "Information médicale essentielle à transmettre au personnel de la petite enfance."
+    },
+    {
+      "id": "ee_san_enf_10",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez un rendez-vous avec la maîtresse :",
+      "words": [
+        "Pourrions-nous",
+        "rencontrer",
+        "la",
+        "maîtresse",
+        "cette",
+        "semaine ?"
+      ],
+      "correctSentence": "Pourrions-nous rencontrer la maîtresse cette semaine ?",
+      "explanation": "Demande de rendez-vous pédagogique."
+    },
+    {
+      "id": "ee_san_enf_11",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Inscrivez votre enfant au centre de loisirs :",
+      "words": [
+        "Je",
+        "souhaiterais",
+        "inscrire",
+        "mon",
+        "fils",
+        "au",
+        "centre",
+        "pour",
+        "les",
+        "vacances."
+      ],
+      "correctSentence": "Je souhaiterais inscrire mon fils au centre pour les vacances.",
+      "explanation": "Demande d'inscription périscolaire."
+    },
+    {
+      "id": "ee_san_enf_12",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez la mise en place d'un PAI (Projet d'Accueil Individualisé) :",
+      "words": [
+        "Nous",
+        "sollicitons",
+        "l'établissement",
+        "d'un",
+        "projet",
+        "d'accueil",
+        "individualisé."
+      ],
+      "correctSentence": "Nous sollicitons l'établissement d'un projet d'accueil individualisé.",
+      "explanation": "Demande administrative de santé scolaire de niveau B2."
+    },
+    {
+      "id": "ee_san_enf_13",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Demandez une dispense d'éducation physique et sportive :",
+      "words": [
+        "Je",
+        "vous",
+        "prie",
+        "de",
+        "dispenser",
+        "mon",
+        "enfant",
+        "d'activités",
+        "sportives."
+      ],
+      "correctSentence": "Je vous prie de dispenser mon enfant d'activités sportives.",
+      "explanation": "Demande formelle de dispense d'EPS accompagnée d'un certificat."
+    },
+    {
+      "id": "ee_san_enf_14",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Justifiez une absence prolongée pour hospitalisation :",
+      "words": [
+        "En",
+        "raison",
+        "d'une",
+        "hospitalisation,",
+        "son",
+        "absence",
+        "prolongée",
+        "est",
+        "justifiée."
+      ],
+      "correctSentence": "En raison d'une hospitalisation, son absence prolongée est justifiée.",
+      "explanation": "Justification médicale formelle."
+    },
+    {
+      "id": "ee_san_enf_15",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Signalez un problème de santé chronique au secrétariat :",
+      "words": [
+        "Il",
+        "est",
+        "nécessaire",
+        "de",
+        "prendre",
+        "en",
+        "compte",
+        "son",
+        "état",
+        "de",
+        "santé."
+      ],
+      "correctSentence": "Il est nécessaire de prendre en compte son état de santé.",
+      "explanation": "Avertissement formel concernant une pathologie d'un élève."
+    },
+    {
+      "id": "ee_san_enf_16",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Demandez le report des examens de votre enfant :",
+      "words": [
+        "Je",
+        "demande",
+        "le",
+        "report",
+        "des",
+        "évaluations",
+        "pour",
+        "raison",
+        "médicale."
+      ],
+      "correctSentence": "Je demande le report des évaluations pour raison médicale.",
+      "explanation": "Demande officielle de réaménagement d'épreuves scolaires."
+    },
+    {
+      "id": "ee_san_enf_17",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_sante_enfants",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Remerciez l'équipe enseignante pour l'accompagnement :",
+      "words": [
+        "Nous",
+        "tenons",
+        "à",
+        "remercier",
+        "l'équipe",
+        "pour",
+        "son",
+        "soutien",
+        "bienveillant."
+      ],
+      "correctSentence": "Nous tenons à remercier l'équipe pour son soutien bienveillant.",
+      "explanation": "Message de gratitude et de courtoisie d'un parent d'élève."
+    },
+    {
+      "id": "ee_vie_6",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Prévenez le bailleur d'un problème de chauffage :",
+      "words": [
+        "Le",
+        "chauffage",
+        "ne",
+        "fonctionne",
+        "plus",
+        "dans",
+        "mon",
+        "appartement."
+      ],
+      "correctSentence": "Le chauffage ne fonctionne plus dans mon appartement.",
+      "explanation": "Message de signalement de panne courante."
+    },
+    {
+      "id": "ee_vie_7",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Proposez un rendez-vous à un voisin :",
+      "words": [
+        "Seriez-vous",
+        "disponible",
+        "demain",
+        "pour",
+        "discuter",
+        "des",
+        "travaux ?"
+      ],
+      "correctSentence": "Seriez-vous disponible demain pour discuter des travaux ?",
+      "explanation": "Message de voisinage courtois."
+    },
+    {
+      "id": "ee_vie_8",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez des informations sur un meuble en vente :",
+      "words": [
+        "La",
+        "table",
+        "est-elle",
+        "toujours",
+        "disponible",
+        "à",
+        "la",
+        "vente ?"
+      ],
+      "correctSentence": "La table est-elle toujours disponible à la vente ?",
+      "explanation": "Message de petite annonce entre particuliers."
+    },
+    {
+      "id": "ee_vie_9",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Excusez-vous pour le bruit occasionné la veille :",
+      "words": [
+        "Veuillez",
+        "m'excuser",
+        "pour",
+        "le",
+        "bruit",
+        "d'hier",
+        "soir."
+      ],
+      "correctSentence": "Veuillez m'excuser pour le bruit d'hier soir.",
+      "explanation": "Mot de courtoisie et d'excuse de voisinage."
+    },
+    {
+      "id": "ee_vie_10",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Demandez une facture au garagiste :",
+      "words": [
+        "Pouvez-vous",
+        "m'envoyer",
+        "la",
+        "facture",
+        "détaillée",
+        "des",
+        "réparations ?"
+      ],
+      "correctSentence": "Pouvez-vous m'envoyer la facture détaillée des réparations ?",
+      "explanation": "Demande client standard."
+    },
+    {
+      "id": "ee_vie_11",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Invitez vos voisins à un verre de l'amitié :",
+      "words": [
+        "Je",
+        "vous",
+        "invite",
+        "à",
+        "prendre",
+        "un",
+        "verre",
+        "samedi",
+        "soir."
+      ],
+      "correctSentence": "Je vous invite à prendre un verre samedi soir.",
+      "explanation": "Invitation de courtoisie de quartier."
+    },
+    {
+      "id": "ee_vie_12",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Informez le syndic de copropriété d'une dégradation :",
+      "words": [
+        "Je",
+        "signale",
+        "une",
+        "dégradation",
+        "dans",
+        "la",
+        "cage",
+        "d'escalier."
+      ],
+      "correctSentence": "Je signale une dégradation dans la cage d'escalier.",
+      "explanation": "Signalement formel au syndic."
+    },
+    {
+      "id": "ee_vie_13",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Exigez la restitution du dépôt de garantie :",
+      "words": [
+        "Je",
+        "réclame",
+        "la",
+        "restitution",
+        "intégrale",
+        "de",
+        "mon",
+        "dépôt",
+        "de",
+        "garantie."
+      ],
+      "correctSentence": "Je réclame la restitution intégrale de mon dépôt de garantie.",
+      "explanation": "Mise en demeure courtoise du propriétaire après état des lieux."
+    },
+    {
+      "id": "ee_vie_14",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Rédigez une demande de conciliation de voisinage :",
+      "words": [
+        "Je",
+        "souhaite",
+        "recourir",
+        "à",
+        "un",
+        "conciliateur",
+        "pour",
+        "ce",
+        "litige."
+      ],
+      "correctSentence": "Je souhaite recourir à un conciliateur pour ce litige.",
+      "explanation": "Démarche B2 de règlement amiable des conflits de voisinage."
+    },
+    {
+      "id": "ee_vie_15",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Signalez un dysfonctionnement répété de l'ascenseur :",
+      "words": [
+        "L'ascenseur",
+        "est",
+        "fréquemment",
+        "en",
+        "panne",
+        "depuis",
+        "plusieurs",
+        "semaines."
+      ],
+      "correctSentence": "L'ascenseur est fréquemment en panne depuis plusieurs semaines.",
+      "explanation": "Réclamation formelle auprès de la société de gestion d'immeuble."
+    },
+    {
+      "id": "ee_vie_16",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Demandez une autorisation de sous-location temporaire :",
+      "words": [
+        "Je",
+        "sollicite",
+        "votre",
+        "accord",
+        "pour",
+        "une",
+        "sous-location",
+        "temporaire."
+      ],
+      "correctSentence": "Je sollicite votre accord pour une sous-location temporaire.",
+      "explanation": "Demande juridique formelle adressée au bailleur."
+    },
+    {
+      "id": "ee_vie_17",
+      "categoryId": "expression_ecrite",
+      "subcategoryId": "ee_vie_pratique",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Formulez un préavis de départ du logement :",
+      "words": [
+        "Je",
+        "vous",
+        "notifie",
+        "mon",
+        "congé",
+        "avec",
+        "un",
+        "préavis",
+        "d'un",
+        "mois."
+      ],
+      "correctSentence": "Je vous notifie mon congé avec un préavis d'un mois.",
+      "explanation": "Notification légale de résiliation de bail d'habitation."
+    },
+    {
+      "id": "ce_adm_14",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Avis d'information Mairie : À compter du 1er juin, la prise de rendez-vous pour le passeport et la carte d'identité s'effectue exclusivement en ligne sur le site officiel de la commune. Aucun rendez-vous ne sera donné au guichet d'accueil.",
+      "prompt": "Comment prendre rendez-vous pour faire son passeport ?",
+      "options": [
+        "En ligne sur le site internet officiel de la commune",
+        "En se déplaçant directement au guichet d'accueil",
+        "En envoyant une lettre recommandée au maire",
+        "En appelant le numéro d'urgence de la police"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise que la prise de rendez-vous se fait exclusivement en ligne."
+    },
+    {
+      "id": "ce_adm_15",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour faire valider votre changement de nom d'usage après le mariage, vous devez joindre une copie de votre acte de ___ datant de moins de trois mois.",
+      "prompt": "Complétez avec le terme d'état civil :",
+      "options": [
+        "mariage",
+        "naissance",
+        "décès",
+        "propriété"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Un acte de mariage est requis pour la modification du nom d'usage consécutive au mariage."
+    },
+    {
+      "id": "ce_adm_16",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne préfectorale :",
+      "words": [
+        "Présentez",
+        "vos",
+        "documents",
+        "originaux",
+        "lors",
+        "du",
+        "rendez-vous."
+      ],
+      "correctSentence": "Présentez vos documents originaux lors du rendez-vous.",
+      "explanation": "Instruction administrative de présence des originaux."
+    },
+    {
+      "id": "ce_adm_17",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Communiqué de la Préfecture de Police : « Les usagers ayant déposé une demande de titre de séjour et n'ayant pas reçu de réponse dans un délai de 6 mois sont invités à consulter l'état d'avancement de leur dossier via leur téléservice usager avant d'effectuer un quelconque déplacement. »",
+      "prompt": "Que doivent faire les usagers en attente de réponse depuis 6 mois ?",
+      "options": [
+        "Consulter la plateforme en ligne avant de se déplacer",
+        "Se rendre d'urgence à la préfecture sans rendez-vous",
+        "Renvoyer l'intégralité du dossier par courrier",
+        "Déposer une réclamation auprès du tribunal administratif"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le communiqué invite les usagers à vérifier en ligne avant tout déplacement."
+    },
+    {
+      "id": "ce_adm_18",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_admin",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "L'attestation d'hébergement doit comporter la signature légalisée de l'hébergeant ainsi que son dernier avis d'___ sur le revenu.",
+      "prompt": "Complétez le document fiscal requis :",
+      "options": [
+        "imposition",
+        "amende",
+        "inscription",
+        "exonération"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'avis d'imposition est la preuve fiscale d'un domicile et de revenus."
+    },
+    {
+      "id": "ce_san_14",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Recommandation Pharmacie : En cas de symptômes grippaux (fièvre, courbatures, fatigue), reposez-vous, buvez beaucoup d'eau et demandez conseil à votre pharmacien avant de prendre des médicaments anti-inflammatoires.",
+      "prompt": "Que devez-vous faire avant de prendre des anti-inflammatoires ?",
+      "options": [
+        "Demander conseil à votre pharmacien",
+        "Prendre la dose maximale autorisée",
+        "Aller immédiatement aux urgences hospitalières",
+        "Arrêter de boire de l'eau pendant 24h"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte recommande de solliciter l'avis du pharmacien au préalable."
+    },
+    {
+      "id": "ce_san_15",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "Pour toute urgence médicale grave survenue en dehors des heures d'ouverture des cabinets, composez immédiatement le numéro gratuit ___.",
+      "prompt": "Numéro d'urgence SAMU en France :",
+      "options": [
+        "15",
+        "18",
+        "17",
+        "112"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le 15 est le numéro d'urgence médicale du SAMU."
+    },
+    {
+      "id": "ce_san_16",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Notice d'information Sécurité Sociale : « Le remboursement des prothèses dentaires et des équipements optiques est désormais plafonné selon le contrat 100% Santé. Veuillez consulter le devis normalisé établi par votre praticien avant d'engager les soins. »",
+      "prompt": "Quel document faut-il vérifier avant d'entamer des soins optiques ou dentaires ?",
+      "options": [
+        "Le devis normalisé établi par le praticien",
+        "L'attestation de carte vitale uniquement",
+        "La quittance de loyer du mois précédent",
+        "Le certificat de naissance de l'assuré"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte indique de consulter le devis normalisé avant d'engager les soins."
+    },
+    {
+      "id": "ce_san_17",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "La téléconsultation médicale est prise en charge par l'Assurance Maladie sous réserve qu'elle s'inscrive dans le respect du parcours de ___ coordonnés.",
+      "prompt": "Complétez le terme médical administratif :",
+      "options": [
+        "soins",
+        "rdv",
+        "droits",
+        "tests"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Expression officielle : 'parcours de soins coordonnés'."
+    },
+    {
+      "id": "ce_san_18",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_sante",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez la consigne du secrétariat médical :",
+      "words": [
+        "Tout",
+        "rendez-vous",
+        "non",
+        "honoré",
+        "sera",
+        "facturé",
+        "au",
+        "patient."
+      ],
+      "correctSentence": "Tout rendez-vous non honoré sera facturé au patient.",
+      "explanation": "Avertissement médical sur le respect des horaires de consultation."
+    },
+    {
+      "id": "ce_enf_13",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Règlement Périscolaire : Les activités de l'aide aux devoirs se déroulent les mardis et jeudis de 16h30 à 17h30. Les enfants inscrits ne pourront quitter l'établissement avant la fin de la séance.",
+      "prompt": "À quelle heure les enfants inscrits à l'aide aux devoirs peuvent-ils sortir ?",
+      "options": [
+        "À partir de 17h30",
+        "Dès 16h30 sans restriction",
+        "À 12h00 avant le déjeuner",
+        "À n'importe quel moment sur simple demande"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Les élèves inscrits ne peuvent pas sortir avant la fin de la séance à 17h30."
+    },
+    {
+      "id": "ce_enf_14",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "En cas d'intempéries ou de neige abondante, le ramassage des transports ___ peut être suspendu par arrêté préfectoral.",
+      "prompt": "Adjectif qualifiant le transport d'élèves :",
+      "options": [
+        "scolaires",
+        "publics",
+        "maritimes",
+        "aériens"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Les transports scolaires organisent le ramassage des élèves vers les établissements."
+    },
+    {
+      "id": "ce_enf_15",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "drag_drop",
+      "level": "B1",
+      "textSnippet": "",
+      "prompt": "Rédigez la consigne de sécurité à la sortie de l'école :",
+      "words": [
+        "Attendez",
+        "les",
+        "enfants",
+        "devant",
+        "la",
+        "grille",
+        "principale."
+      ],
+      "correctSentence": "Attendez les enfants devant la grille principale.",
+      "explanation": "Consigne de sécurité transmise aux parents d'élèves."
+    },
+    {
+      "id": "ce_enf_16",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Compte-rendu d'orientation de fin de 3ème : « L'affectation de l'élève en lycée d'enseignement général ou professionnel est prononcée par le directeur académique au vu des voeux formulés par la famille et des places disponibles. »",
+      "prompt": "Qui prononce l'affectation finale en lycée ?",
+      "options": [
+        "Le directeur académique",
+        "Le délégué de classe des élèves",
+        "Le maire de la commune de résidence",
+        "Le conseiller d'orientation seul"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'affectation finale est prononcée par le directeur académique des services de l'éducation nationale."
+    },
+    {
+      "id": "ce_enf_17",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_enfants",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Le dispositif d'accompagnement éducatif vise à offrir une aide aux devoirs et une pratique sportive ou culturelle à titre ___ pour les familles volontaires.",
+      "prompt": "Adjectif d'absence de frais :",
+      "options": [
+        "gratuit",
+        "payant",
+        "obligatoire",
+        "annuel"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "L'accompagnement éducatif dans les établissements publics est proposé à titre gratuit."
+    },
+    {
+      "id": "ce_quo_13",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B1",
+      "textSnippet": "Annonce Logement Social : Les demandes de logement social s'effectuent en ligne avec l'attribution d'un Numéro Unique Enregistrement (NUE). La demande doit être renouvelée chaque année sous peine d'annulation.",
+      "prompt": "À quelle fréquence faut-il renouveler sa demande de logement social ?",
+      "options": [
+        "Chaque année",
+        "Tous les mois",
+        "Tous les cinq ans",
+        "Une seule fois définitivement"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Le texte précise que la demande doit être renouvelée chaque année."
+    },
+    {
+      "id": "ce_quo_14",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B1",
+      "textSnippet": "En raison d'un mouvement social des agents de la propreté, la collecte des ordures ___ aura du retard dans certains secteurs de la ville.",
+      "prompt": "Adjectif désignant les ordures de maison :",
+      "options": [
+        "ménagères",
+        "industrielles",
+        "médicales",
+        "toxiques"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Expression usuelle : 'ordures ménagères' (déchets de maison)."
+    },
+    {
+      "id": "ce_quo_15",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "qcm",
+      "level": "B2",
+      "textSnippet": "Consignes de recyclage municipal : « À compter du 1er janvier, tous les emballages en plastique et en métal se jettent sans exception dans le bac jaune. Il est inutile de laver les récipients avant de les déposer. »",
+      "prompt": "Faut-il laver les récipients en plastique avant de les jeter au recyclage ?",
+      "options": [
+        "Non, il est inutile de les laver",
+        "Oui, il faut les laver à l'eau chaude et au savon",
+        "Oui, il faut les découper en petits morceaux",
+        "Uniquement s'il s'agit de boîtes de conserve"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "La consigne mentionne explicitement : 'Il est inutile de laver les récipients avant de les déposer'."
+    },
+    {
+      "id": "ce_quo_16",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "trous",
+      "level": "B2",
+      "textSnippet": "Lors du renouvellement annuel de votre titre de transport, une attestation d'___ délivrée par votre employeur permet la prise en charge de 50 % du tarif.",
+      "prompt": "Document attestant de l'activité professionnelle :",
+      "options": [
+        "emploi",
+        "naissance",
+        "logement",
+        "santé"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Une 'attestation d'emploi' (ou attestation employeur) donne droit au remboursement de 50% du tarif de transport."
+    },
+    {
+      "id": "ce_quo_17",
+      "categoryId": "comprehension_ecrite",
+      "subcategoryId": "ce_quotidien",
+      "type": "drag_drop",
+      "level": "B2",
+      "textSnippet": "",
+      "prompt": "Reconstituez l'avis de coupure de service :",
+      "words": [
+        "Une",
+        "interruption",
+        "temporaire",
+        "du",
+        "réseau",
+        "internet",
+        "est",
+        "prévue."
+      ],
+      "correctSentence": "Une interruption temporaire du réseau internet est prévue.",
+      "explanation": "Avis d'information fournisseur d'accès internet."
+    }
+  ]
+}
