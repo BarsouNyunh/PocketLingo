@@ -89,7 +89,7 @@ class DatabaseNotifier extends StateNotifier<DatabaseState> {
     }
   }
 
-  Future<void> refreshRemoteData() async {
+  Future<bool> refreshRemoteData() async {
     state = state.copyWith(isSyncing: true);
     final remoteData = await _repository.syncRemoteData();
     if (remoteData != null) {
@@ -100,8 +100,10 @@ class DatabaseNotifier extends StateNotifier<DatabaseState> {
         source: 'remote',
         isSyncing: false,
       );
+      return true;
     } else {
       state = state.copyWith(isSyncing: false);
+      return false;
     }
   }
 }

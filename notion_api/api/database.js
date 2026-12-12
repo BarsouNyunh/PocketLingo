@@ -170,7 +170,7 @@ export default async function handler(req, res) {
     const lessons = lessonPages.map(mapLesson).filter((l) => l.id && l.title);
     const questions = qPages.map(mapQuestion).filter((q) => q.categoryId);
 
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "public, s-maxage=5, stale-while-revalidate=15");
     return res.status(200).json({ categories, lessons, questions });
   } catch (err) {
     return res.status(500).json({ error: err.message });

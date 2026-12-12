@@ -40,19 +40,21 @@ class DataRepository {
     String source = 'asset';
 
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final String? cacheContent = prefs.getString(cacheKey);
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        final String? cacheContent = prefs.getString(cacheKey);
 
-      if (cacheContent != null && cacheContent.isNotEmpty) {
-        try {
+        if (cacheContent != null && cacheContent.isNotEmpty) {
           final data = jsonDecode(cacheContent) as Map<String, dynamic>;
           categories = _parseCategories(data);
           lessons = _parseLessons(data);
           questions = _parseQuestions(data);
-          source = 'cache';
-        } catch (e) {
-          debugPrint('Error reading local cache: $e');
+          if (categories.isNotEmpty && questions.isNotEmpty) {
+            source = 'cache';
+          }
         }
+      } catch (e) {
+        debugPrint('Error reading local cache: $e');
       }
 
       if (categories.isEmpty || questions.isEmpty) {
@@ -81,9 +83,10 @@ class DataRepository {
   /// Sync latest categories, lessons, and questions from Vercel Notion API
   Future<DataRepositoryResult?> syncRemoteData() async {
     try {
+      final cacheBuster = DateTime.now().millisecondsSinceEpoch;
       final response = await http
-          .get(Uri.parse(remoteDatabaseUrl))
-          .timeout(const Duration(seconds: 20));
+          .get(Uri.parse('$remoteDatabaseUrl?t=$cacheBuster'))
+          .timeout(const Duration(seconds: 25));
 
       if (response.statusCode == 200) {
         final String jsonString = utf8.decode(response.bodyBytes);
@@ -94,8 +97,12 @@ class DataRepository {
         final questions = _parseQuestions(data);
 
         if (categories.isNotEmpty && questions.isNotEmpty) {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setString(cacheKey, jsonString);
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString(cacheKey, jsonString);
+          } catch (e) {
+            debugPrint('Error saving local cache: $e');
+          }
 
           return DataRepositoryResult(
             categories: categories,

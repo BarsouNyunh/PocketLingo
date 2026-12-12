@@ -169,4 +169,13 @@ void main() {
 
     expect(latest, ['de', 'de']);
   });
+
+  test('DataRepository.loadData parses bundled database.json cleanly', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final res = await DataRepository().loadData();
+    expect(res.categories.length, 4);
+    expect(res.lessons.length, 16);
+    expect(res.questions.length, 560);
+    expect(res.source, 'asset');
+  });
 }

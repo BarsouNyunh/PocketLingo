@@ -154,7 +154,7 @@ class HomeScreen extends ConsumerWidget {
                               isSyncing: dbState.isSyncing,
                               source: dbState.source,
                               onTap: () async {
-                                await ref
+                                final bool updated = await ref
                                     .read(databaseProvider.notifier)
                                     .refreshRemoteData();
                                 if (!context.mounted) return;
@@ -163,9 +163,9 @@ class HomeScreen extends ConsumerWidget {
                                   SnackBar(
                                     behavior: SnackBarBehavior.floating,
                                     content: Text(
-                                      latest.source == 'remote'
+                                      updated
                                           ? 'Шинэчлэгдлээ (${latest.lessons.length} хичээл, ${latest.questions.length} дасгал).'
-                                          : 'Орон нутгийн сан ашиглаж байна (${latest.questions.length} дасгал).',
+                                          : 'Шинэчилж чадсангүй — дотоод сан ашиглаж байна (${latest.questions.length} дасгал).',
                                     ),
                                   ),
                                 );
@@ -607,7 +607,7 @@ class _SyncStatusPill extends StatelessWidget {
                   ? 'Шинэчилж байна...'
                   : (source == 'remote'
                       ? 'Updated'
-                      : (source == 'cache' ? 'Кэш бэлэн' : 'Орон нутгийн сан')),
+                      : (source == 'cache' ? 'Кэш бэлэн' : 'Дотоод сан')),
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
