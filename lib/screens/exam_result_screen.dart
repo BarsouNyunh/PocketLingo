@@ -61,21 +61,21 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
     final Color badgeBg;
 
     if (ratio >= 0.85) {
-      levelLabel = 'Niveau B2 validé';
+      levelLabel = 'B2 түвшин баталгаажлаа';
       summaryText =
-          'Très belle maîtrise des structures et documents administratifs du TEF IRN.';
+          'TEF IRN-ий дүрэм, албан бичиг баримтыг маш сайн эзэмшсэн байна.';
       badgeColor = AppTheme.indigo;
       badgeBg = AppTheme.indigoSoft;
     } else if (ratio >= 0.60) {
-      levelLabel = 'Niveau B1 acquis';
+      levelLabel = 'B1 түвшин эзэмшсэн';
       summaryText =
-          'Bon niveau global. Continuez à consolider les points de précision B2.';
+          'Ерөнхий түвшин сайн байна. B2 түвшний нарийвчилсан дүрмүүдийг үргэлжлүүлэн бататгаарай.';
       badgeColor = AppTheme.success;
       badgeBg = AppTheme.successSoft;
     } else {
-      levelLabel = 'Niveau A2 • En progression';
+      levelLabel = 'A2 түвшин • Ахиж байна';
       summaryText =
-          'Poursuivez l\'entraînement ciblé par domaine pour gagner en régularité.';
+          'Тогтмол ахиц гаргахын тулд сэдэв тус бүрээр чиглэсэн дасгалаа үргэлжлүүлээрэй.';
       badgeColor = AppTheme.warning;
       badgeBg = AppTheme.warningSoft;
     }
@@ -84,7 +84,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
       backgroundColor: AppTheme.background,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        title: const Text('Bilan de l\'examen'),
+        title: const Text('Шалгалтын дүн'),
         actions: [
           IconButton(
             icon: const Icon(Icons.close_rounded),
@@ -177,7 +177,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
 
                 const SizedBox(height: 24),
                 Text(
-                  'Détail par domaine',
+                  'Чиглэл тус бүрийн задаргаа',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 12),
@@ -265,7 +265,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                       ),
                     );
                   },
-                  child: const Text('Nouvelle simulation'),
+                  child: const Text('Шинэ жишиг шалгалт'),
                 ),
                 const SizedBox(height: 10),
                 ChicButton(
@@ -273,7 +273,7 @@ class _ExamResultScreenState extends ConsumerState<ExamResultScreen> {
                   foregroundColor: AppTheme.textPrimary,
                   side: const BorderSide(color: AppTheme.border),
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Retour à l\'accueil'),
+                  child: const Text('Нүүр хуудас руу буцах'),
                 ),
               ],
             ),

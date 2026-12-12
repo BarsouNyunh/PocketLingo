@@ -34,7 +34,7 @@ class AppTheme {
   static const Color warningSoft = Color(0xFFFEF3C7);
 
   static ThemeData get theme {
-    final baseText = GoogleFonts.plusJakartaSansTextTheme();
+    final baseText = GoogleFonts.notoSansTextTheme();
     return ThemeData(
       useMaterial3: true,
       scaffoldBackgroundColor: background,
@@ -46,41 +46,41 @@ class AppTheme {
         error: error,
       ),
       textTheme: baseText.copyWith(
-        displaySmall: GoogleFonts.outfit(
+        displaySmall: GoogleFonts.notoSans(
           fontSize: 28,
           fontWeight: FontWeight.w700,
           color: textPrimary,
           letterSpacing: -0.5,
         ),
-        headlineMedium: GoogleFonts.outfit(
+        headlineMedium: GoogleFonts.notoSans(
           fontSize: 22,
           fontWeight: FontWeight.w700,
           color: textPrimary,
           letterSpacing: -0.3,
         ),
-        titleLarge: GoogleFonts.outfit(
+        titleLarge: GoogleFonts.notoSans(
           fontSize: 18,
           fontWeight: FontWeight.w700,
           color: textPrimary,
         ),
-        titleMedium: GoogleFonts.plusJakartaSans(
+        titleMedium: GoogleFonts.notoSans(
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
-        bodyLarge: GoogleFonts.plusJakartaSans(
+        bodyLarge: GoogleFonts.notoSans(
           fontSize: 15,
           fontWeight: FontWeight.w500,
           color: textPrimary,
           height: 1.5,
         ),
-        bodyMedium: GoogleFonts.plusJakartaSans(
+        bodyMedium: GoogleFonts.notoSans(
           fontSize: 14,
           fontWeight: FontWeight.w400,
           color: textSecondary,
           height: 1.45,
         ),
-        labelLarge: GoogleFonts.plusJakartaSans(
+        labelLarge: GoogleFonts.notoSans(
           fontSize: 15,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.1,
@@ -93,7 +93,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         iconTheme: const IconThemeData(color: textPrimary, size: 22),
-        titleTextStyle: GoogleFonts.outfit(
+        titleTextStyle: GoogleFonts.notoSans(
           fontSize: 19,
           fontWeight: FontWeight.w700,
           color: textPrimary,

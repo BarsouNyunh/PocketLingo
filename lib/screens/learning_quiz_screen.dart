@@ -40,11 +40,11 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
   String _formatTypeLabel(QuestionType type) {
     switch (type) {
       case QuestionType.qcm:
-        return 'QCM';
+        return 'Сонгох (QCM)';
       case QuestionType.trous:
-        return 'Texte à trous';
+        return 'Нөхөх дасгал';
       case QuestionType.dragDrop:
-        return 'Reconstruction';
+        return 'Өгүүлбэр бүтээх';
     }
   }
 
@@ -56,9 +56,9 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
 
     if (currentQ == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Entraînement')),
+        appBar: AppBar(title: const Text('Дасгал')),
         body: const Center(
-          child: Text('Aucune question disponible dans cette section.'),
+          child: Text('Энэ хэсэгт асуулт алга байна.'),
         ),
       );
     }
@@ -74,7 +74,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
         backgroundColor: AppTheme.background,
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
-          tooltip: 'Quitter',
+          tooltip: 'Гарах',
           onPressed: () => Navigator.pop(context),
         ),
         titleSpacing: 0,
@@ -130,7 +130,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
                         Row(
                           children: [
                             PillBadge(
-                              label: 'Niveau ${currentQ.level}',
+                              label: 'Түвшин ${currentQ.level}',
                               backgroundColor: isB2
                                   ? AppTheme.indigoSoft
                                   : AppTheme.successSoft,
@@ -171,7 +171,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
                                     ),
                                     SizedBox(width: 6),
                                     Text(
-                                      'Document à lire',
+                                      'Унших эх / баримт',
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w700,
@@ -270,7 +270,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
                           }
                         }
                       : null,
-                  child: const Text('Vérifier ma réponse'),
+                  child: const Text('Хариулт шалгах'),
                 ),
               ),
             ),
@@ -368,7 +368,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
             ),
             const SizedBox(height: 16),
             const Text(
-              'Série terminée !',
+              'Багц дууслаа!',
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -377,7 +377,7 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              '$score / $total bonnes réponses ($pct %)',
+              '$score / $total зөв хариулт ($pct %)',
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
@@ -388,9 +388,32 @@ class _LearningQuizScreenState extends ConsumerState<LearningQuizScreen> {
             ChicButton(
               onPressed: () {
                 Navigator.pop(ctx);
+                ref
+                    .read(quizSessionProvider.notifier)
+                    .restartCurrentLearningSession();
+                if (_scrollController.hasClients) {
+                  _scrollController.jumpTo(0);
+                }
+              },
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.restart_alt_rounded, size: 18),
+                  SizedBox(width: 8),
+                  Text('Бүгдийг шинэчлээд дахин эхлүүлэх'),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            ChicButton(
+              backgroundColor: AppTheme.surface,
+              foregroundColor: AppTheme.textPrimary,
+              side: const BorderSide(color: AppTheme.border),
+              onPressed: () {
+                Navigator.pop(ctx);
                 Navigator.pop(context);
               },
-              child: const Text('Retour à l\'accueil'),
+              child: const Text('Нүүр хуудас руу буцах'),
             ),
           ],
         ),

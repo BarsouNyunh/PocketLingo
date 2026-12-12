@@ -109,7 +109,7 @@ class FillGapWidget extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   const Text(
-                    'Phrase à compléter',
+                    'Нөхөх өгүүлбэр',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,

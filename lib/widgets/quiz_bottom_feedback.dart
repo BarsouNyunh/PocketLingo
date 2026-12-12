@@ -66,7 +66,7 @@ class QuizBottomFeedback extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  isCorrect ? 'Excellente réponse !' : 'À retravailler',
+                  isCorrect ? 'Маш зөв хариуллаа!' : 'Дахин давтах хэрэгтэй',
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w800,
@@ -92,7 +92,7 @@ class QuizBottomFeedback extends StatelessWidget {
               backgroundColor: accent,
               onPressed: onContinue,
               child: Text(
-                isLastQuestion ? 'Voir le bilan' : 'Question suivante',
+                isLastQuestion ? 'Үр дүнг харах' : 'Дараагийн асуулт',
               ),
             ),
           ],

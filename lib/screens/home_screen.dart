@@ -3,9 +3,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/question_model.dart';
 import '../providers/quiz_provider.dart';
+import '../services/progress_service.dart';
 import '../theme/app_theme.dart';
 import 'exam_quiz_screen.dart';
 import 'learning_quiz_screen.dart';
+import 'lesson_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -52,6 +54,18 @@ class HomeScreen extends ConsumerWidget {
         return Icons.family_restroom_rounded;
       case 'home':
         return Icons.home_rounded;
+      case 'alt_route':
+        return Icons.alt_route_rounded;
+      case 'auto_stories':
+        return Icons.auto_stories_rounded;
+      case 'medical_services':
+        return Icons.medical_services_rounded;
+      case 'gavel':
+        return Icons.gavel_rounded;
+      case 'description':
+        return Icons.description_rounded;
+      case 'chat':
+        return Icons.chat_rounded;
       default:
         return Icons.menu_book_rounded;
     }
@@ -68,8 +82,6 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dbState = ref.watch(databaseProvider);
-    final int b1Count = dbState.questions.where((q) => q.level == 'B1').length;
-    final int b2Count = dbState.questions.where((q) => q.level == 'B2').length;
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -89,21 +101,31 @@ class HomeScreen extends ConsumerWidget {
                         padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
                         child: Row(
                           children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [AppTheme.primary, AppTheme.indigo],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(13),
+                              child: Image.asset(
+                                'assets/images/app_icon.png',
+                                width: 44,
+                                height: 44,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  width: 44,
+                                  height: 44,
+                                  decoration: BoxDecoration(
+                                    gradient: const LinearGradient(
+                                      colors: [
+                                        AppTheme.primary,
+                                        AppTheme.indigo,
+                                      ],
+                                    ),
+                                    borderRadius: BorderRadius.circular(13),
+                                  ),
+                                  child: const Icon(
+                                    Icons.menu_book_rounded,
+                                    color: Colors.white,
+                                    size: 22,
+                                  ),
                                 ),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: const Icon(
-                                Icons.translate_rounded,
-                                color: Colors.white,
-                                size: 22,
                               ),
                             ),
                             const SizedBox(width: 12),
@@ -118,7 +140,7 @@ class HomeScreen extends ConsumerWidget {
                                         .headlineMedium,
                                   ),
                                   const Text(
-                                    'Préparation TEF IRN • B1 & B2',
+                                    'TEF IRN бэлтгэл • B1 & B2',
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w500,
@@ -142,8 +164,8 @@ class HomeScreen extends ConsumerWidget {
                                     behavior: SnackBarBehavior.floating,
                                     content: Text(
                                       latest.source == 'remote'
-                                          ? 'Synchronisé depuis Notion (${latest.questions.length} questions).'
-                                          : 'Base locale utilisée (${latest.questions.length} questions).',
+                                          ? 'Шинэчлэгдлээ (${latest.lessons.length} хичээл, ${latest.questions.length} дасгал).'
+                                          : 'Орон нутгийн сан ашиглаж байна (${latest.questions.length} дасгал).',
                                     ),
                                   ),
                                 );
@@ -171,20 +193,20 @@ class HomeScreen extends ConsumerWidget {
                           child: Row(
                             children: [
                               _StatChip(
-                                label: 'Banque active',
+                                label: 'Дасгал',
                                 value: '${dbState.questions.length}',
                                 color: AppTheme.primary,
                               ),
                               const _VerticalDividerLine(),
                               _StatChip(
-                                label: 'Niveau B1',
-                                value: '$b1Count',
+                                label: 'Хичээл',
+                                value: '${dbState.lessons.length}',
                                 color: AppTheme.success,
                               ),
                               const _VerticalDividerLine(),
-                              _StatChip(
-                                label: 'Niveau B2',
-                                value: '$b2Count',
+                              const _StatChip(
+                                label: 'Түвшин',
+                                value: 'B1–B2',
                                 color: AppTheme.indigo,
                               ),
                             ],
@@ -226,11 +248,11 @@ class HomeScreen extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Entraînement ciblé',
+                              'Хичээл ба дасгал',
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                             Text(
-                              '${dbState.categories.length} domaines',
+                              '${dbState.categories.length} чиглэл',
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -249,7 +271,7 @@ class HomeScreen extends ConsumerWidget {
                           padding: EdgeInsets.all(24),
                           child: Center(
                             child: Text(
-                              'Aucune catégorie chargée.',
+                              'Ангилал ачаалагдаагүй байна.',
                               style: TextStyle(color: AppTheme.textMuted),
                             ),
                           ),
@@ -268,18 +290,20 @@ class HomeScreen extends ConsumerWidget {
                             final int qCount = dbState.questions
                                 .where((q) => q.categoryId == cat.id)
                                 .length;
+                            final int lCount = dbState.lessons
+                                .where((l) => l.categoryId == cat.id)
+                                .length;
 
                             return _CategoryCard(
                               category: cat,
                               accentColor: color,
                               iconData: _mapIcon(cat.icon),
                               questionCount: qCount,
+                              lessonCount: lCount,
                               onTap: () => _showSubcategorySheet(
                                 context,
-                                ref,
                                 cat,
                                 color,
-                                dbState.questions,
                               ),
                             ).animate().fadeIn(
                                   delay: (60 * index).ms,
@@ -297,143 +321,119 @@ class HomeScreen extends ConsumerWidget {
 
   void _showSubcategorySheet(
     BuildContext context,
-    WidgetRef ref,
     Category category,
     Color accentColor,
-    List<Question> allQuestions,
   ) {
-    final int catCount =
-        allQuestions.where((q) => q.categoryId == category.id).length;
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return DraggableScrollableSheet(
-          initialChildSize: 0.65,
+          initialChildSize: 0.72,
           minChildSize: 0.45,
-          maxChildSize: 0.9,
+          maxChildSize: 0.92,
           expand: false,
           builder: (_, scrollController) {
-            return Container(
-              decoration: const BoxDecoration(
-                color: AppTheme.background,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-              ),
-              child: Column(
-                children: [
-                  const SizedBox(height: 12),
-                  Container(
-                    width: 42,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppTheme.borderStrong,
-                      borderRadius: BorderRadius.circular(99),
-                    ),
+            return Consumer(
+              builder: (sheetCtx, ref, _) {
+                final dbState = ref.watch(databaseProvider);
+                final progressMap = ref.watch(progressProvider);
+                final allQuestions = dbState.questions;
+                final allLessons = dbState.lessons;
+
+                final int catCount = allQuestions
+                    .where((q) => q.categoryId == category.id)
+                    .length;
+                final catScope = ProgressService.scopeKeyFor(category.id);
+                final TopicProgress? catProgress = progressMap[catScope];
+
+                return Container(
+                  decoration: const BoxDecoration(
+                    color: AppTheme.background,
+                    borderRadius:
+                        BorderRadius.vertical(top: Radius.circular(28)),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: accentColor.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Icon(
-                            _mapIcon(category.icon),
-                            color: accentColor,
-                            size: 24,
-                          ),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 12),
+                      Container(
+                        width: 42,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppTheme.borderStrong,
+                          borderRadius: BorderRadius.circular(99),
                         ),
-                        const SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                category.title,
-                                style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: accentColor.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(14),
                               ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '$catCount questions disponibles',
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppTheme.textMuted,
-                                ),
+                              child: Icon(
+                                _mapIcon(category.icon),
+                                color: accentColor,
+                                size: 24,
                               ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: ListView(
-                      controller: scrollController,
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                      children: [
-                        _SubcategoryTile(
-                          title: 'Tout réviser (${category.title})',
-                          subtitle:
-                              'Série complète mélangée sur les ${category.subcategories.length} thèmes',
-                          icon: Icons.all_inclusive_rounded,
-                          accentColor: accentColor,
-                          count: catCount,
-                          isHighlighted: true,
-                          onTap: () {
-                            Navigator.pop(ctx);
-                            ref
-                                .read(quizSessionProvider.notifier)
-                                .startLearningSession(
-                                  category,
-                                  allQuestions: allQuestions,
-                                );
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const LearningQuizScreen(),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    category.title,
+                                    style:
+                                        Theme.of(context).textTheme.titleLarge,
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    '$catCount дасгал • ${category.subcategories.length} хичээл',
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppTheme.textMuted,
+                                    ),
+                                  ),
+                                ],
                               ),
-                            );
-                          },
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          'Par sous-thème',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: AppTheme.textMuted,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        ...category.subcategories.map((sub) {
-                          final int subCount = allQuestions
-                              .where((q) => q.subcategoryId == sub.id)
-                              .length;
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: _SubcategoryTile(
-                              title: sub.title,
-                              subtitle: sub.description,
-                              icon: _mapIcon(sub.icon),
+                      ),
+                      Expanded(
+                        child: ListView(
+                          controller: scrollController,
+                          padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+                          children: [
+                            // Full category mixed practice card
+                            _TopicActionCard(
+                              title: 'Бүгдийг давтах (${category.title})',
+                              subtitle:
+                                  'Тухайн чиглэлийн бүх холимог багц',
+                              icon: Icons.all_inclusive_rounded,
                               accentColor: accentColor,
-                              count: subCount,
-                              onTap: subCount == 0
+                              totalQuestions: catCount,
+                              progress: catProgress,
+                              isHighlighted: true,
+                              onStartExercises: catCount == 0
                                   ? null
                                   : () {
+                                      final bool forceReset =
+                                          catProgress?.isCompleted == true;
                                       Navigator.pop(ctx);
                                       ref
                                           .read(quizSessionProvider.notifier)
                                           .startLearningSession(
                                             category,
-                                            subcategory: sub,
                                             allQuestions: allQuestions,
+                                            forceReset: forceReset,
                                           );
                                       Navigator.push(
                                         context,
@@ -443,14 +443,105 @@ class HomeScreen extends ConsumerWidget {
                                         ),
                                       );
                                     },
+                              onResetProgress: catProgress == null
+                                  ? null
+                                  : () => ref
+                                      .read(progressProvider.notifier)
+                                      .resetProgress(catScope),
                             ),
-                          );
-                        }),
-                      ],
-                    ),
+                            const SizedBox(height: 18),
+                            const Text(
+                              'Сэдэвчилсэн хичээл ба дасгалууд',
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.textMuted,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            ...category.subcategories.map((sub) {
+                              final int subCount = allQuestions
+                                  .where((q) => q.subcategoryId == sub.id)
+                                  .length;
+                              final String subScope =
+                                  ProgressService.scopeKeyFor(
+                                category.id,
+                                subcategoryId: sub.id,
+                              );
+                              final TopicProgress? subProgress =
+                                  progressMap[subScope];
+                              final Lesson? subLesson = allLessons
+                                  .cast<Lesson?>()
+                                  .firstWhere(
+                                    (l) =>
+                                        l?.subcategoryId == sub.id ||
+                                        l?.id == sub.id,
+                                    orElse: () => null,
+                                  );
+
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: _TopicActionCard(
+                                  title: sub.title,
+                                  subtitle: sub.description,
+                                  icon: _mapIcon(sub.icon),
+                                  accentColor: accentColor,
+                                  totalQuestions: subCount,
+                                  progress: subProgress,
+                                  lesson: subLesson,
+                                  onOpenLesson: subLesson == null
+                                      ? null
+                                      : () {
+                                          Navigator.pop(ctx);
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => LessonScreen(
+                                                category: category,
+                                                subcategory: sub,
+                                                lesson: subLesson,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                  onStartExercises: subCount == 0
+                                      ? null
+                                      : () {
+                                          final bool forceReset =
+                                              subProgress?.isCompleted == true;
+                                          Navigator.pop(ctx);
+                                          ref
+                                              .read(
+                                                  quizSessionProvider.notifier)
+                                              .startLearningSession(
+                                                category,
+                                                subcategory: sub,
+                                                allQuestions: allQuestions,
+                                                forceReset: forceReset,
+                                              );
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const LearningQuizScreen(),
+                                            ),
+                                          );
+                                        },
+                                  onResetProgress: subProgress == null
+                                      ? null
+                                      : () => ref
+                                          .read(progressProvider.notifier)
+                                          .resetProgress(subScope),
+                                ),
+                              );
+                            }),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                );
+              },
             );
           },
         );
@@ -513,10 +604,10 @@ class _SyncStatusPill extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               isSyncing
-                  ? 'Notion...'
+                  ? 'Шинэчилж байна...'
                   : (source == 'remote'
-                      ? 'Notion live'
-                      : (source == 'cache' ? 'Cache prêt' : 'Base locale')),
+                      ? 'Updated'
+                      : (source == 'cache' ? 'Кэш бэлэн' : 'Орон нутгийн сан')),
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -622,7 +713,7 @@ class _ExamHeroCard extends StatelessWidget {
                     Icon(Icons.timer_outlined, color: Colors.white, size: 14),
                     SizedBox(width: 5),
                     Text(
-                      'Conditions réelles',
+                      'Бодит нөхцөл',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
@@ -636,7 +727,7 @@ class _ExamHeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           const Text(
-            'Examen Blanc TEF IRN',
+            'TEF IRN жишиг шалгалт',
             style: TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.w800,
@@ -646,7 +737,7 @@ class _ExamHeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '40 questions aléatoires en 30 minutes avec bilan CECR détaillé par domaine.',
+            '30 минутад 40 санамсаргүй асуулт, чиглэл тус бүрийн CECR нарийвчилсан үнэлгээтэй.',
             style: TextStyle(
               fontSize: 14,
               height: 1.45,
@@ -662,7 +753,7 @@ class _ExamHeroCard extends StatelessWidget {
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('Lancer la simulation'),
+                Text('Шалгалт эхлүүлэх'),
                 SizedBox(width: 8),
                 Icon(Icons.arrow_forward_rounded, size: 18),
               ],
@@ -679,6 +770,7 @@ class _CategoryCard extends StatelessWidget {
   final Color accentColor;
   final IconData iconData;
   final int questionCount;
+  final int lessonCount;
   final VoidCallback onTap;
 
   const _CategoryCard({
@@ -686,6 +778,7 @@ class _CategoryCard extends StatelessWidget {
     required this.accentColor,
     required this.iconData,
     required this.questionCount,
+    required this.lessonCount,
     required this.onTap,
   });
 
@@ -741,7 +834,9 @@ class _CategoryCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
-                            '$questionCount Q',
+                            lessonCount > 0
+                                ? '$lessonCount хичээл • $questionCount асуулт'
+                                : '$questionCount асуулт',
                             style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
@@ -778,53 +873,91 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
-class _SubcategoryTile extends StatelessWidget {
+class _TopicActionCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final IconData icon;
   final Color accentColor;
-  final int count;
+  final int totalQuestions;
+  final TopicProgress? progress;
+  final Lesson? lesson;
   final bool isHighlighted;
-  final VoidCallback? onTap;
+  final VoidCallback? onOpenLesson;
+  final VoidCallback? onStartExercises;
+  final VoidCallback? onResetProgress;
 
-  const _SubcategoryTile({
+  const _TopicActionCard({
     required this.title,
     required this.subtitle,
     required this.icon,
     required this.accentColor,
-    required this.count,
+    required this.totalQuestions,
+    this.progress,
+    this.lesson,
     this.isHighlighted = false,
-    required this.onTap,
+    this.onOpenLesson,
+    required this.onStartExercises,
+    this.onResetProgress,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: isHighlighted ? accentColor.withValues(alpha: 0.08) : AppTheme.surface,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        onTap: onTap,
+    final bool isCompleted = progress?.isCompleted == true;
+    final bool hasResume =
+        progress != null && !isCompleted && progress!.currentIndex > 0;
+
+    final String statusText;
+    final Color statusBg;
+    final Color statusFg;
+    if (isCompleted) {
+      statusText = 'Дууссан ${progress!.correctCount}/$totalQuestions';
+      statusBg = AppTheme.successSoft;
+      statusFg = AppTheme.success;
+    } else if (hasResume) {
+      statusText = 'Явц ${progress!.currentIndex + 1}/$totalQuestions';
+      statusBg = AppTheme.primarySoft;
+      statusFg = AppTheme.primaryDark;
+    } else {
+      statusText = '$totalQuestions асуулт';
+      statusBg = AppTheme.surfaceSubtle;
+      statusFg = AppTheme.textSecondary;
+    }
+
+    final String exerciseLabel;
+    if (isCompleted) {
+      exerciseLabel = 'Шинэчлээд дахин хийх';
+    } else if (hasResume) {
+      exerciseLabel = 'Үргэлжлүүлэх (${progress!.currentIndex + 1}/$totalQuestions)';
+    } else {
+      exerciseLabel = 'Дасгал ($totalQuestions)';
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        color: isHighlighted
+            ? accentColor.withValues(alpha: 0.08)
+            : AppTheme.surface,
         borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: isHighlighted
-                  ? accentColor.withValues(alpha: 0.4)
-                  : AppTheme.border,
-            ),
-          ),
-          child: Row(
+        border: Border.all(
+          color: isHighlighted
+              ? accentColor.withValues(alpha: 0.4)
+              : AppTheme.border,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 40,
+                height: 40,
                 decoration: BoxDecoration(
                   color: accentColor.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: accentColor, size: 21),
+                child: Icon(icon, color: accentColor, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -845,7 +978,7 @@ class _SubcategoryTile extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 13,
+                        fontSize: 12.5,
                         color: AppTheme.textSecondary,
                       ),
                     ),
@@ -854,13 +987,89 @@ class _SubcategoryTile extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               PillBadge(
-                label: '$count',
-                backgroundColor: AppTheme.surfaceSubtle,
-                textColor: AppTheme.textSecondary,
+                label: statusText,
+                backgroundColor: statusBg,
+                textColor: statusFg,
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              if (onOpenLesson != null) ...[
+                Expanded(
+                  flex: 4,
+                  child: OutlinedButton.icon(
+                    onPressed: onOpenLesson,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppTheme.textPrimary,
+                      side: const BorderSide(color: AppTheme.borderStrong),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: const Icon(Icons.menu_book_rounded, size: 16),
+                    label: Text(
+                      'Хичээл${lesson?.duration != null ? ' (${lesson!.duration})' : ''}',
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                flex: 5,
+                child: FilledButton.icon(
+                  onPressed: onStartExercises,
+                  style: FilledButton.styleFrom(
+                    backgroundColor:
+                        isCompleted ? AppTheme.success : accentColor,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: Icon(
+                    isCompleted
+                        ? Icons.restart_alt_rounded
+                        : (hasResume
+                            ? Icons.play_arrow_rounded
+                            : Icons.quiz_rounded),
+                    size: 17,
+                  ),
+                  label: Text(
+                    exerciseLabel,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+              if (hasResume && onResetProgress != null) ...[
+                const SizedBox(width: 6),
+                IconButton(
+                  tooltip: 'Бүгдийг шинэчлэх',
+                  onPressed: onResetProgress,
+                  icon: const Icon(
+                    Icons.restart_alt_rounded,
+                    color: AppTheme.textMuted,
+                    size: 20,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -53,6 +53,57 @@ class Category {
   }
 }
 
+class Lesson {
+  final String id;
+  final String title;
+  final String categoryId;
+  final String? subcategoryId;
+  final String level;
+  final String duration;
+  final String objective;
+  final List<String> rules;
+  final List<String> examples;
+  final List<String> pitfalls;
+  final int order;
+
+  const Lesson({
+    required this.id,
+    required this.title,
+    required this.categoryId,
+    this.subcategoryId,
+    required this.level,
+    required this.duration,
+    required this.objective,
+    this.rules = const [],
+    this.examples = const [],
+    this.pitfalls = const [],
+    this.order = 0,
+  });
+
+  factory Lesson.fromJson(Map<String, dynamic> json) {
+    List<String> parseStrings(dynamic raw) {
+      if (raw is List) {
+        return raw.map((e) => e.toString()).where((s) => s.isNotEmpty).toList();
+      }
+      return const [];
+    }
+
+    return Lesson(
+      id: json['id'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      categoryId: json['categoryId'] as String? ?? '',
+      subcategoryId: json['subcategoryId'] as String?,
+      level: json['level'] as String? ?? 'B1–B2',
+      duration: json['duration'] as String? ?? '3 min',
+      objective: json['objective'] as String? ?? '',
+      rules: parseStrings(json['rules']),
+      examples: parseStrings(json['examples']),
+      pitfalls: parseStrings(json['pitfalls']),
+      order: (json['order'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
 enum QuestionType { qcm, trous, dragDrop }
 
 class Question {

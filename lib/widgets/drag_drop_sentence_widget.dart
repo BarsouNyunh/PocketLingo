@@ -133,7 +133,7 @@ class _DragDropSentenceWidgetState extends State<DragDropSentenceWidget> {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        'Votre phrase',
+                        'Таны өгүүлбэр',
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
@@ -161,7 +161,7 @@ class _DragDropSentenceWidgetState extends State<DragDropSentenceWidget> {
                             ),
                             SizedBox(width: 4),
                             Text(
-                              'Effacer',
+                              'Арилгах',
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
@@ -180,7 +180,7 @@ class _DragDropSentenceWidgetState extends State<DragDropSentenceWidget> {
                   padding: EdgeInsets.symmetric(vertical: 22),
                   child: Center(
                     child: Text(
-                      'Touchez les mots ci-dessous dans le bon ordre',
+                      'Доорх үгсийг зөв дарааллаар дарж өгүүлбэр бүтээнэ үү',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: AppTheme.textMuted,
@@ -222,7 +222,7 @@ class _DragDropSentenceWidgetState extends State<DragDropSentenceWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Phrase attendue :',
+                  'Зөв өгүүлбэр:',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -245,7 +245,7 @@ class _DragDropSentenceWidgetState extends State<DragDropSentenceWidget> {
 
         const SizedBox(height: 22),
         const Text(
-          'Mots disponibles',
+          'Боломжит үгс',
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,

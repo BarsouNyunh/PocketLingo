@@ -41,19 +41,19 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppTheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-        title: const Text('Quitter l\'examen ?'),
+        title: const Text('Шалгалтаас гарах уу?'),
         content: const Text(
-          'Votre simulation en cours sera annulée et le résultat ne sera pas enregistré.',
+          'Одоо явж буй шалгалт цуцлагдаж, үр дүн хадгалагдахгүй.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Reprendre'),
+            child: const Text('Үргэлжлүүлэх'),
           ),
           TextButton(
             style: TextButton.styleFrom(foregroundColor: AppTheme.error),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Quitter'),
+            child: const Text('Гарах'),
           ),
         ],
       ),
@@ -86,8 +86,8 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
 
     if (currentQ == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Examen Blanc')),
-        body: const Center(child: Text('Chargement de l\'épreuve...')),
+        appBar: AppBar(title: const Text('Жишиг шалгалт')),
+        body: const Center(child: Text('Шалгалт ачаалж байна...')),
       );
     }
 
@@ -117,7 +117,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
           backgroundColor: AppTheme.background,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
-            tooltip: 'Quitter l\'examen',
+            tooltip: 'Шалгалтаас гарах',
             onPressed: () => _confirmExit(context, notifier),
           ),
           titleSpacing: 0,
@@ -128,7 +128,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Question ${session.currentIndex + 1} sur $total',
+                      '${session.currentIndex + 1} / $total асуулт',
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
@@ -182,7 +182,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                       ? Icons.play_arrow_rounded
                       : Icons.pause_rounded,
                 ),
-                tooltip: session.isExamPaused ? 'Reprendre' : 'Pause',
+                tooltip: session.isExamPaused ? 'Үргэлжлүүлэх' : 'Түр зогсоох',
                 onPressed: notifier.togglePauseExam,
               ),
             ],
@@ -205,7 +205,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                           Row(
                             children: [
                               PillBadge(
-                                label: 'Niveau ${currentQ.level}',
+                                label: 'Түвшин ${currentQ.level}',
                                 backgroundColor: currentQ.level == 'B2'
                                     ? AppTheme.indigoSoft
                                     : AppTheme.successSoft,
@@ -215,7 +215,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                               ),
                               const SizedBox(width: 8),
                               const PillBadge(
-                                label: 'Mode Examen',
+                                label: 'Шалгалтын горим',
                                 backgroundColor: AppTheme.surfaceSubtle,
                                 textColor: AppTheme.textSecondary,
                               ),
@@ -246,7 +246,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                                       ),
                                       SizedBox(width: 6),
                                       Text(
-                                        'Document à lire',
+                                        'Унших эх / баримт',
                                         style: TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w700,
@@ -319,10 +319,10 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                   },
                   child: Text(
                     isLast
-                        ? 'Terminer l\'examen'
+                        ? 'Шалгалт дуусгах'
                         : (session.isCurrentAnswerSelected
-                            ? 'Valider et continuer'
-                            : 'Passer la question'),
+                            ? 'Баталгаажуулаад үргэлжлүүлэх'
+                            : 'Асуулт алгасах'),
                   ),
                 ),
               ),
@@ -359,7 +359,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                         ),
                         const SizedBox(height: 16),
                         const Text(
-                          'Examen en pause',
+                          'Шалгалт түр зогссон',
                           style: TextStyle(
                             fontSize: 21,
                             fontWeight: FontWeight.w800,
@@ -368,7 +368,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                         ),
                         const SizedBox(height: 6),
                         const Text(
-                          'Le chronomètre est suspendu. Reprenez dès que vous êtes prêt.',
+                          'Цаг хэмжигч түр зогслоо. Бэлэн болмогц үргэлжлүүлнэ үү.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14,
@@ -379,7 +379,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                         ChicButton(
                           backgroundColor: AppTheme.indigo,
                           onPressed: notifier.resumeExam,
-                          child: const Text('Reprendre l\'épreuve'),
+                          child: const Text('Шалгалтаа үргэлжлүүлэх'),
                         ),
                         const SizedBox(height: 10),
                         TextButton(
@@ -387,7 +387,7 @@ class _ExamQuizScreenState extends ConsumerState<ExamQuizScreen> {
                             foregroundColor: AppTheme.error,
                           ),
                           onPressed: () => _confirmExit(context, notifier),
-                          child: const Text('Abandonner l\'examen'),
+                          child: const Text('Шалгалтыг орхих'),
                         ),
                       ],
                     ),

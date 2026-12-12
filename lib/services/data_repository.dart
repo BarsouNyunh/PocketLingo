@@ -1,19 +1,20 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/question_model.dart';
 
 class DataRepositoryResult {
   final List<Category> categories;
+  final List<Lesson> lessons;
   final List<Question> questions;
   final String source; // "cache", "remote", "asset"
   final bool isSyncing;
 
   const DataRepositoryResult({
     required this.categories,
+    this.lessons = const [],
     required this.questions,
     required this.source,
     this.isSyncing = false,
@@ -27,31 +28,26 @@ class DataRepository {
   static const String remoteDatabaseUrl =
       'https://pocketlingo-notion-api.vercel.app/data/database.json';
 
-  static const String cacheFileName = 'pocketlingo_database_v1.json';
+  static const String cacheKey = 'pocketlingo_database_v3';
 
-  Future<File> _getLocalCacheFile() async {
-    final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/$cacheFileName');
-  }
-
-  /// Load data with 3-tier fallback strategy:
-  /// 1. Disk Cache
-  /// 2. APK Asset Fallback
-  /// 3. Silent HTTP Sync in background
+  /// Load data across Mobile, Web (kIsWeb), and Desktop:
+  /// 1. SharedPreferences Cache (localStorage on Web, SharedPreferences on Mobile)
+  /// 2. Bundled Asset Fallback
   Future<DataRepositoryResult> loadData() async {
     List<Category> categories = [];
+    List<Lesson> lessons = [];
     List<Question> questions = [];
     String source = 'asset';
 
     try {
-      final cacheFile = await _getLocalCacheFile();
+      final prefs = await SharedPreferences.getInstance();
+      final String? cacheContent = prefs.getString(cacheKey);
 
-      // Tier 1: Check Local Disk Cache
-      if (await cacheFile.exists()) {
+      if (cacheContent != null && cacheContent.isNotEmpty) {
         try {
-          final String cacheContent = await cacheFile.readAsString();
           final data = jsonDecode(cacheContent) as Map<String, dynamic>;
           categories = _parseCategories(data);
+          lessons = _parseLessons(data);
           questions = _parseQuestions(data);
           source = 'cache';
         } catch (e) {
@@ -59,7 +55,6 @@ class DataRepository {
         }
       }
 
-      // Tier 2: Fallback to bundled APK asset if cache is empty
       if (categories.isEmpty || questions.isEmpty) {
         final ByteData byteData =
             await rootBundle.load('assets/data/database.json');
@@ -67,6 +62,7 @@ class DataRepository {
             utf8.decode(byteData.buffer.asUint8List());
         final data = jsonDecode(assetContent) as Map<String, dynamic>;
         categories = _parseCategories(data);
+        lessons = _parseLessons(data);
         questions = _parseQuestions(data);
         source = 'asset';
       }
@@ -76,32 +72,34 @@ class DataRepository {
 
     return DataRepositoryResult(
       categories: categories,
+      lessons: lessons,
       questions: questions,
       source: source,
     );
   }
 
-  /// Sync latest data from Vercel Notion API in background
+  /// Sync latest categories, lessons, and questions from Vercel Notion API
   Future<DataRepositoryResult?> syncRemoteData() async {
     try {
       final response = await http
           .get(Uri.parse(remoteDatabaseUrl))
-          .timeout(const Duration(seconds: 15));
+          .timeout(const Duration(seconds: 20));
 
       if (response.statusCode == 200) {
         final String jsonString = utf8.decode(response.bodyBytes);
         final data = jsonDecode(jsonString) as Map<String, dynamic>;
 
         final categories = _parseCategories(data);
+        final lessons = _parseLessons(data);
         final questions = _parseQuestions(data);
 
         if (categories.isNotEmpty && questions.isNotEmpty) {
-          // Save to local disk cache for 100% offline access
-          final cacheFile = await _getLocalCacheFile();
-          await cacheFile.writeAsString(jsonString, encoding: utf8);
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString(cacheKey, jsonString);
 
           return DataRepositoryResult(
             categories: categories,
+            lessons: lessons,
             questions: questions,
             source: 'remote',
           );
@@ -118,6 +116,15 @@ class DataRepository {
     return (data['categories'] as List)
         .map((e) => Category.fromJson(e as Map<String, dynamic>))
         .toList();
+  }
+
+  List<Lesson> _parseLessons(Map<String, dynamic> data) {
+    if (data['lessons'] == null) return [];
+    final list = (data['lessons'] as List)
+        .map((e) => Lesson.fromJson(e as Map<String, dynamic>))
+        .toList();
+    list.sort((a, b) => a.order.compareTo(b.order));
+    return list;
   }
 
   List<Question> _parseQuestions(Map<String, dynamic> data) {

@@ -2,10 +2,12 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/question_model.dart';
 import '../services/data_repository.dart';
+import '../services/progress_service.dart';
 
 // Database State
 class DatabaseState {
   final List<Category> categories;
+  final List<Lesson> lessons;
   final List<Question> questions;
   final bool isLoading;
   final bool isSyncing;
@@ -14,6 +16,7 @@ class DatabaseState {
 
   const DatabaseState({
     this.categories = const [],
+    this.lessons = const [],
     this.questions = const [],
     this.isLoading = true,
     this.isSyncing = false,
@@ -23,6 +26,7 @@ class DatabaseState {
 
   DatabaseState copyWith({
     List<Category>? categories,
+    List<Lesson>? lessons,
     List<Question>? questions,
     bool? isLoading,
     bool? isSyncing,
@@ -31,6 +35,7 @@ class DatabaseState {
   }) {
     return DatabaseState(
       categories: categories ?? this.categories,
+      lessons: lessons ?? this.lessons,
       questions: questions ?? this.questions,
       isLoading: isLoading ?? this.isLoading,
       isSyncing: isSyncing ?? this.isSyncing,
@@ -51,21 +56,23 @@ class DatabaseNotifier extends StateNotifier<DatabaseState> {
     try {
       state = state.copyWith(isLoading: true);
 
-      // 1. Instant load from local cache or APK asset fallback
+      // 1. Instant load from cache or bundled asset
       final initialData = await _repository.loadData();
       state = state.copyWith(
         categories: initialData.categories,
+        lessons: initialData.lessons,
         questions: initialData.questions,
         source: initialData.source,
         isLoading: false,
       );
 
-      // 2. Background sync with remote Firebase Hosting CDN
+      // 2. Background sync with Notion + Vercel API
       state = state.copyWith(isSyncing: true);
       final remoteData = await _repository.syncRemoteData();
       if (remoteData != null) {
         state = state.copyWith(
           categories: remoteData.categories,
+          lessons: remoteData.lessons,
           questions: remoteData.questions,
           source: 'remote',
           isSyncing: false,
@@ -77,7 +84,7 @@ class DatabaseNotifier extends StateNotifier<DatabaseState> {
       state = state.copyWith(
         isLoading: false,
         isSyncing: false,
-        error: 'Erreur de chargement des données: $e',
+        error: 'Өгөгдөл ачаалахад алдаа гарлаа: $e',
       );
     }
   }
@@ -88,6 +95,7 @@ class DatabaseNotifier extends StateNotifier<DatabaseState> {
     if (remoteData != null) {
       state = state.copyWith(
         categories: remoteData.categories,
+        lessons: remoteData.lessons,
         questions: remoteData.questions,
         source: 'remote',
         isSyncing: false,
@@ -103,10 +111,37 @@ final databaseProvider =
   return DatabaseNotifier();
 });
 
-// Quiz Mode Enum
+class ProgressNotifier extends StateNotifier<Map<String, TopicProgress>> {
+  final ProgressService _service = ProgressService();
+
+  ProgressNotifier() : super(const {}) {
+    _load();
+  }
+
+  Future<void> _load() async {
+    state = await _service.loadAll();
+  }
+
+  Future<void> saveProgress(String scopeKey, TopicProgress progress) async {
+    state = {...state, scopeKey: progress};
+    await _service.save(scopeKey, progress);
+  }
+
+  Future<void> resetProgress(String scopeKey) async {
+    final next = Map<String, TopicProgress>.from(state);
+    next.remove(scopeKey);
+    state = next;
+    await _service.clear(scopeKey);
+  }
+}
+
+final progressProvider =
+    StateNotifierProvider<ProgressNotifier, Map<String, TopicProgress>>((ref) {
+  return ProgressNotifier();
+});
+
 enum QuizMode { learning, exam }
 
-// Quiz Session State
 class QuizSessionState {
   final QuizMode mode;
   final Category? category;
@@ -135,7 +170,7 @@ class QuizSessionState {
     this.isAnswerSubmitted = false,
     this.isCorrect = false,
     this.userResults = const {},
-    this.timeRemainingSeconds = 1800, // 30 minutes for TEF IRN exam
+    this.timeRemainingSeconds = 1800,
     this.isExamFinished = false,
     this.isExamPaused = false,
   });
@@ -195,37 +230,101 @@ class QuizSessionState {
 }
 
 class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
+  final Ref _ref;
   Timer? _examTimer;
 
-  QuizSessionNotifier()
+  QuizSessionNotifier(this._ref)
       : super(const QuizSessionState(mode: QuizMode.learning));
 
   void startLearningSession(
     Category category, {
     SubCategory? subcategory,
     required List<Question> allQuestions,
+    bool forceReset = false,
   }) {
-    List<Question> filteredQuestions;
-    if (subcategory != null) {
-      filteredQuestions = allQuestions
-          .where((q) =>
-              q.categoryId == category.id && q.subcategoryId == subcategory.id)
-          .toList();
-    } else {
-      filteredQuestions =
-          allQuestions.where((q) => q.categoryId == category.id).toList();
-    }
+    final List<Question> pool = subcategory != null
+        ? allQuestions
+            .where((q) =>
+                q.categoryId == category.id &&
+                q.subcategoryId == subcategory.id)
+            .toList()
+        : allQuestions.where((q) => q.categoryId == category.id).toList();
 
-    filteredQuestions.shuffle(); // Randomize questions order every session
+    final String scopeKey = ProgressService.scopeKeyFor(
+      category.id,
+      subcategoryId: subcategory?.id,
+    );
+    final progressNotifier = _ref.read(progressProvider.notifier);
+    final savedMap = _ref.read(progressProvider);
+    final TopicProgress? saved = forceReset ? null : savedMap[scopeKey];
+
+    List<Question> orderedQuestions;
+    int startIndex = 0;
+    Map<int, bool> restoredResults = {};
+
+    if (saved != null && !saved.isCompleted && pool.isNotEmpty) {
+      final byId = {for (final q in pool) q.id: q};
+      final List<Question> rebuilt = [];
+      final Set<String> seenIds = {};
+      for (final id in saved.orderIds) {
+        final match = byId[id];
+        if (match != null) {
+          rebuilt.add(match);
+          seenIds.add(id);
+        }
+      }
+      // Append any newly added Notion questions so new content appears without losing position
+      final newOnes = pool.where((q) => !seenIds.contains(q.id)).toList()
+        ..shuffle();
+      rebuilt.addAll(newOnes);
+
+      orderedQuestions = rebuilt;
+      startIndex = saved.currentIndex.clamp(0, orderedQuestions.length - 1);
+      for (int i = 0; i < orderedQuestions.length; i++) {
+        final ans = saved.answers[orderedQuestions[i].id];
+        if (ans != null) {
+          restoredResults[i] = ans;
+        }
+      }
+    } else {
+      orderedQuestions = List<Question>.from(pool)..shuffle();
+      if (forceReset) {
+        progressNotifier.resetProgress(scopeKey);
+      }
+      if (orderedQuestions.isNotEmpty) {
+        progressNotifier.saveProgress(
+          scopeKey,
+          TopicProgress(
+            orderIds: orderedQuestions.map((q) => q.id).toList(),
+            currentIndex: 0,
+            answers: const {},
+            isCompleted: false,
+          ),
+        );
+      }
+    }
 
     _examTimer?.cancel();
     state = QuizSessionState(
       mode: QuizMode.learning,
       category: category,
       subcategory: subcategory,
-      questions: filteredQuestions,
-      currentIndex: 0,
+      questions: orderedQuestions,
+      currentIndex: startIndex,
+      userResults: restoredResults,
       currentDragWords: const [],
+    );
+  }
+
+  void restartCurrentLearningSession() {
+    final category = state.category;
+    if (category == null) return;
+    final allQuestions = _ref.read(databaseProvider).questions;
+    startLearningSession(
+      category,
+      subcategory: state.subcategory,
+      allQuestions: allQuestions,
+      forceReset: true,
     );
   }
 
@@ -240,13 +339,13 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
       subcategory: null,
       questions: examQuestions,
       currentIndex: 0,
-      timeRemainingSeconds: 1800, // 30 minutes
+      timeRemainingSeconds: 1800,
       isExamPaused: false,
       currentDragWords: const [],
     );
 
     _examTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (state.isExamPaused) return; // Do not decrement when paused
+      if (state.isExamPaused) return;
       if (state.timeRemainingSeconds <= 1) {
         timer.cancel();
         finishExam();
@@ -292,8 +391,8 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
       }
     } else if (question.type == QuestionType.dragDrop) {
       final assembledSentence = state.currentDragWords.join(' ');
-      correct = (assembledSentence.trim() ==
-          question.correctSentence?.trim());
+      correct =
+          (assembledSentence.trim() == question.correctSentence?.trim());
     }
 
     final newResults = Map<int, bool>.from(state.userResults);
@@ -304,6 +403,33 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
       isCorrect: correct,
       userResults: newResults,
     );
+
+    if (state.mode == QuizMode.learning && state.category != null) {
+      final String scopeKey = ProgressService.scopeKeyFor(
+        state.category!.id,
+        subcategoryId: state.subcategory?.id,
+      );
+      final Map<String, bool> answersById = {};
+      for (final entry in newResults.entries) {
+        if (entry.key >= 0 && entry.key < state.questions.length) {
+          answersById[state.questions[entry.key].id] = entry.value;
+        }
+      }
+      final bool isLast = state.currentIndex >= state.questions.length - 1;
+      final int resumeIndex = isLast
+          ? state.questions.length - 1
+          : state.currentIndex + 1;
+
+      _ref.read(progressProvider.notifier).saveProgress(
+            scopeKey,
+            TopicProgress(
+              orderIds: state.questions.map((q) => q.id).toList(),
+              currentIndex: resumeIndex,
+              answers: answersById,
+              isCompleted: isLast,
+            ),
+          );
+    }
   }
 
   void nextQuestion() {
@@ -346,5 +472,5 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
 
 final quizSessionProvider =
     StateNotifierProvider<QuizSessionNotifier, QuizSessionState>((ref) {
-  return QuizSessionNotifier();
+  return QuizSessionNotifier(ref);
 });
